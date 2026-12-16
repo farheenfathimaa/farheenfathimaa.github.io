@@ -3,77 +3,48 @@
 <head>
 <meta charset="utf-8">
 <title>Farheen Fathima | AI/ML Engineer</title>
-<meta name="claude:search" content="A dark plum portfolio home page demo for Farheen Fathima, an AI and ML engineer, with a hero, illustrated portrait, skills and selected project cards. Styled like a developer portfolio with Marcellus headings. Also known as a personal website mockup.">
+<meta name="description" content="AI/ML engineer building LLM gateways, multi-agent systems and RAG chatbots.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1B0E1E;--s1:#3A1B39;--s2:#2A142A;--plum:#7B3D68;--teal:#2A777C;--tealsoft:#8FC3C2;--text:#F1EADF;--muted:#C4AFC0;--peach:#E0B4A0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;color:var(--text);font:400 17px/1.65 'Mulish',system-ui,sans-serif;background:radial-gradient(900px 560px at 82% 6%,rgba(123,61,104,.38),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(42,119,124,.13),transparent 70%),var(--bg);min-height:100vh;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-a{color:inherit;text-decoration:none}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.serif{font-family:'Marcellus',Georgia,serif;font-weight:400}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(10px);background:rgba(27,14,30,.7)}
-nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px}
-.brand img{width:38px;height:38px;border-radius:9px;object-fit:cover;border:1px solid rgba(196,175,192,.3)}
-.links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
-.links a{position:relative;padding:4px 0;white-space:nowrap}
-.links a:hover,.links a.on{color:var(--text)}
-.links a.on::after{content:"";position:absolute;left:50%;bottom:-6px;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--peach)}
-main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px}
-.hero{position:relative;display:grid;grid-template-columns:1fr;align-items:center;min-height:calc(100vh - 70px);padding:56px max(24px,calc(50dvw - 536px));overflow-x:clip;width:100dvw;margin-left:calc(50% - 50dvw)}
-.hero-waves{position:absolute;width:0;height:0;overflow:hidden}
-.hero-copy{position:relative;z-index:3;width:46%;max-width:500px}
-.role{font-size:13px;color:var(--peach);margin:0 0 18px}
-h1{font-size:clamp(46px,8vw,92px);line-height:1;margin:0 0 20px}
-.sub{font-size:14px;color:var(--muted);margin:0 0 22px}
-.lead{max-width:440px;color:var(--text);margin:0 0 30px;opacity:.92}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 26px;font-size:15px;margin:0 10px 10px 0;transition:transform .2s}
-.btn.pri{background:var(--text);color:#3A1B39;font-weight:600}
-.btn.gh{border:1px solid rgba(241,234,223,.32)}
-.btn:hover{transform:translateY(-2px)}
-.hero-media{position:absolute;top:0;bottom:0;left:26%;right:0;width:auto;z-index:1;filter:drop-shadow(-18px 0 24px rgba(123,61,104,.3))}
-.hero-media-inner{position:absolute;inset:0;overflow:hidden;clip-path:url(#heroWave)}
-.hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 20%}
-.hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(27,14,30,.88) 0%,rgba(27,14,30,.72) 18%,rgba(27,14,30,.18) 42%,rgba(27,14,30,0) 62%)}
-.hero-edge{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
-.hero-edge .edge-bottom{display:none}
-.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:22px;font-size:12px;color:var(--text);z-index:4;letter-spacing:.12em}.rail a{writing-mode:vertical-rl;text-shadow:0 1px 3px rgba(27,14,30,.95),0 0 10px rgba(27,14,30,.85)}
-.rail a:hover{color:var(--peach)}
-section.blk{padding:70px 0;border-top:1px solid rgba(196,175,192,.14)}
-h2{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 10px}
-.hint{color:var(--muted);font-size:15px;margin:0 0 34px;max-width:520px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{border:1px solid rgba(196,175,192,.35);border-radius:99px;padding:6px 16px;font-size:14px;color:var(--text)}
-.chip.t{border-color:var(--teal);color:var(--tealsoft)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.card{background:linear-gradient(160deg,var(--s1),var(--s2));border:1px solid rgba(196,175,192,.16);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s}
-.card:hover{border-color:rgba(224,180,160,.55)}
-.card h3{font-size:25px;margin:0}
-.card p{margin:0;color:var(--muted);font-size:15.5px}
-.card .meta{font-size:12px;color:var(--peach)}
-.card .row{display:flex;gap:16px;font-size:14px;margin-top:auto;padding-top:6px}
-.card .row a{border-bottom:1px solid rgba(241,234,223,.3)}
-footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 24px 60px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(196,175,192,.14)}
-.in{animation:rise .8s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.in{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
-@media (max-width:820px){.hero{min-height:0;padding:0 0 40px;gap:0;width:auto;margin-left:0;margin-right:0;overflow-x:clip}.hero-media{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:calc(100% + 48px);height:45vh;margin:0 -24px;filter:drop-shadow(0 12px 18px rgba(123,61,104,.28))}.hero-media-inner{clip-path:url(#heroWaveBottom)}.hero-fade{display:none}.hero-edge .edge-side{display:none}.hero-edge .edge-bottom{display:block}.hero-copy{width:auto;max-width:none;padding-top:30px}.rail{display:none}.links{gap:16px;font-size:14px;flex-wrap:wrap}nav{flex-wrap:wrap}}
-</style>
+<link rel="stylesheet" href="css/styles.css">
+<meta property="og:title" content="Farheen Fathima | AI/ML Engineer">
+<meta property="og:description" content="AI/ML engineer building LLM gateways, multi-agent systems and RAG chatbots.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://farheenfathimaa.github.io/">
+<meta property="og:image" content="https://farheenfathimaa.github.io/assets/image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Farheen Fathima | AI/ML Engineer">
+<meta name="twitter:description" content="AI/ML engineer building LLM gateways, multi-agent systems and RAG chatbots.">
+<meta name="twitter:image" content="https://farheenfathimaa.github.io/assets/image.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="top"></div>
 <header><nav>
-<a class="brand serif" href="#top"><img alt="Farheen logo" src="data:image/jpeg;base64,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">Farheen Fathima</a>
-<div class="links"><a class="on" href="#top">Home</a><a href="#skills">Skills</a><a href="#exp">Experience</a><a href="#projects">Projects</a><a href="#freelance">Freelance</a><a href="#contact">Contact</a></div>
+<a class="brand serif" href="index.html"><img alt="Farheen Fathima logo" src="assets/logo.jpg">Farheen Fathima</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Open menu">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+</button>
+<div class="links" id="site-links">
+<a class="on" data-spy="home" href="index.html#home">Home</a>
+<a data-spy="skills" href="index.html#skills">Skills</a>
+<a data-spy="experience" href="index.html#experience">Experience</a>
+<a href="projects.html">Projects</a>
+<a href="freelance.html">Freelance</a>
+<a data-spy="contact" href="index.html#contact">Contact</a>
+</div>
 </nav></header>
-<aside class="rail mono"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">X</a></aside>
-<main id="top">
-<section class="hero">
+<aside class="rail mono" aria-label="Social links">
+<a href="https://github.com/farheenfathimaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://www.linkedin.com/in/farheenfathimaa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://x.com/farheenfathima_" target="_blank" rel="noopener noreferrer">X</a>
+<a href="mailto:farheennfathima@gmail.com">Email</a>
+</aside>
+<main id="main">
+<section class="hero" id="home">
 <svg class="hero-waves" width="0" height="0" aria-hidden="true" focusable="false">
 <defs>
 <clipPath id="heroWave" clipPathUnits="objectBoundingBox"><path d="M0,0 C0.12,0.06 0.13,0.18 0.11,0.26 C0.08,0.38 0.06,0.44 0.14,0.52 C0.22,0.60 0.30,0.66 0.30,0.78 C0.30,0.88 0.34,0.92 0.38,1 L1,1 L1,0 Z"/></clipPath>
@@ -95,7 +66,7 @@ footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 2
 <h1 class="serif">Farheen<br>Fathima</h1>
 <p class="sub mono">Hyderabad, India · B.Tech CS (AI &amp; ML), 2025</p>
 <p class="lead">I build LLM gateways, multi-agent systems and RAG chatbots, then ship them with Docker and cloud pipelines so they work outside a notebook.</p>
-<a class="btn pri" href="#contact">Get in touch</a><a class="btn gh" href="#">Resume</a>
+<a class="btn pri" href="#contact">Get in touch</a><a class="btn gh" href="assets/farheen_resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 19h14"/></svg>Resume</a>
 </div>
 </section>
 
@@ -105,22 +76,35 @@ footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 2
 <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangChain</span><span class="chip">Google ADK</span><span class="chip">RAG</span><span class="chip">FAISS</span><span class="chip">PyTorch</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip t">AWS Bedrock</span><span class="chip t">GCP Vertex AI</span><span class="chip">PySpark</span></div>
 </section>
 
-<section class="blk" id="projects">
-<h2 class="serif">Selected projects</h2>
-<p class="hint">Each one has a short video demo and the code.</p>
-<div class="cards">
-<article class="card"><span class="meta mono">Sep 2026</span><h3 class="serif">LiteLLM Guardrail Router</h3><p>An LLM gateway that falls back from AWS Bedrock to Groq or Gemini, with prompt-injection guardrails and per-request cost logging.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">LiteLLM</span><span class="chip">Docker</span></div><div class="row"><a href="#">Watch demo</a><a href="#">Code</a></div></article>
-<article class="card"><span class="meta mono">Sep 2026</span><h3 class="serif">ADK CX Support Orchestrator</h3><p>A multi-agent triage system that routes by confidence and cut LLM cost by about 60% on easy cases.</p><div class="chips"><span class="chip">Google ADK</span><span class="chip">Gemini</span><span class="chip">MCP</span></div><div class="row"><a href="#">Watch demo</a><a href="#">Code</a></div></article>
-<article class="card"><span class="meta mono">2026</span><h3 class="serif">Voice Agent with Twilio</h3><p>A phone agent that answers calls and holds a spoken conversation. Placeholder text for the demo.</p><div class="chips"><span class="chip">Twilio</span><span class="chip">Python</span></div><div class="row"><a href="#">Watch demo</a><a href="#">Code</a></div></article>
-</div>
+<section class="blk" id="experience">
+<h2 class="serif">Experience</h2>
+<p class="hint">Coming soon.</p>
 </section>
 
 <section class="blk" id="contact">
 <h2 class="serif">Let’s talk</h2>
 <p class="hint">Open to AI/ML engineering roles. Email is the fastest way to reach me.</p>
-<a class="btn pri" href="mailto:farheennfathima@gmail.com">Email me</a><a class="btn gh" href="#">LinkedIn</a><a class="btn gh" href="#">GitHub</a>
+<div class="contact-actions">
+<a class="btn pri" href="mailto:farheennfathima@gmail.com">Email me</a>
+<a class="btn gh" href="https://www.linkedin.com/in/farheenfathimaa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="btn gh" href="https://github.com/farheenfathimaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a class="btn gh" href="https://x.com/farheenfathima_" target="_blank" rel="noopener noreferrer">X</a>
+</div>
 </section>
 </main>
-<footer class="mono"><span>© 2026 Farheen Fathima</span><span>Experience and Freelance sections follow in the full build.</span></footer>
+<footer class="mono">
+<div class="footer-left">
+<a class="back-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>Back to top</a>
+<span>© 2026 Farheen Fathima</span>
+</div>
+<div class="footer-links">
+<a href="mailto:farheennfathima@gmail.com">farheennfathima@gmail.com</a>
+<a href="https://github.com/farheenfathimaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://www.linkedin.com/in/farheenfathimaa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://x.com/farheenfathima_" target="_blank" rel="noopener noreferrer">X</a>
+</div>
+</footer>
+<img class="visit-counter" src="https://hits.sh/farheenfathimaa.github.io.svg" alt="" aria-hidden="true" loading="eager" width="1" height="1">
+<script src="js/script.js"></script>
 </body>
 </html>
