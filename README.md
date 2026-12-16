@@ -1,5 +1,6 @@
-# Farheen Fathima - Portfolio
+# farheenfathimaa.github.io
 
-This is a static site hosted on GitHub Pages.
+![Visits](https://hits.sh/farheenfathimaa.github.io.svg?label=Visits)
 
-Live site: https://farheenfathimaa.github.io
+Personal portfolio website for Farheen Fathima.
+Live at: https://farheenfathimaa.github.io
