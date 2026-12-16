@@ -121,5 +121,95 @@
     timeline.querySelectorAll('.t-dot').forEach((d) => d.classList.add('is-lit'));
     timeline.querySelectorAll('.t-item').forEach((i) => i.classList.add('is-visible'));
   }
+
+  // Projects/Freelance: reveal on scroll (stagger) + count-up
+  const revealItems = Array.from(document.querySelectorAll('.reveal'));
+  const counters = Array.from(document.querySelectorAll('.countup[data-target]'));
+  if ((revealItems.length || counters.length) && !reduceMotion) {
+    document.documentElement.classList.add('js-anim');
+
+    // Stagger reveal items by visual group (siblings within same parent)
+    const groups = new Map();
+    revealItems.forEach((el) => {
+      const key = el.parentElement;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(el);
+    });
+    groups.forEach((items) => {
+      items.forEach((el, i) => el.style.setProperty('--reveal-delay', (i * 130) + 'ms'));
+    });
+
+    const showReveal = (el) => el.classList.add('is-visible');
+    if ('IntersectionObserver' in window) {
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            showReveal(entry.target);
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      revealItems.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top < vh * 0.95 && r.bottom > 0) {
+          showReveal(el);
+        } else {
+          revObs.observe(el);
+        }
+      });
+    } else {
+      revealItems.forEach(showReveal);
+    }
+
+    // Count up numbers once when visible
+    const animateCount = (el) => {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const target = Number(el.dataset.target || '0');
+      const suffix = el.dataset.suffix || '';
+      const duration = 1300;
+      const start = performance.now();
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const val = Math.round(easeOut(t) * target);
+        el.textContent = String(val) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = String(target) + suffix;
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const countObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            countObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      counters.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top < vh * 0.95 && r.bottom > 0) {
+          animateCount(el);
+        } else {
+          countObs.observe(el);
+        }
+      });
+    } else {
+      counters.forEach(animateCount);
+    }
+  } else if ((revealItems.length || counters.length) && reduceMotion) {
+    // Final state
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+    counters.forEach((el) => {
+      const target = el.dataset.target || '0';
+      const suffix = el.dataset.suffix || '';
+      el.textContent = String(target) + suffix;
+    });
+  }
 })();
 
