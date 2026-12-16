@@ -81,3 +81,28 @@ footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 2
   .links.open{display:flex}
   .links a{padding:10px 0}
 }
+
+/* Experience timeline */
+.timeline{position:relative;margin-top:8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:rgba(196,175,192,.35)}
+.t-item{position:relative;display:grid;grid-template-columns:170px 1fr;gap:18px 28px;padding:0 0 34px}
+.t-item:last-child{padding-bottom:0}
+.t-dot{position:absolute;left:-222px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--peach);box-shadow:0 0 0 3px rgba(224,180,160,.12)}
+.t-date{font-size:13px;color:var(--muted);line-height:1.7;padding-top:2px}
+.t-body{position:relative}
+.t-role{font-size:24px;line-height:1.2;margin:0 0 6px;color:var(--text)}
+.t-org{font-size:15px;color:var(--text);opacity:.9;margin:0 0 12px}
+.t-bullets{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.t-bullets li{margin:0 0 8px}
+.t-bullets li:last-child{margin-bottom:0}
+.t-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.t-chips .chip{font-size:13px;padding:5px 13px}
+.edu{margin-top:36px;padding-top:28px;border-top:1px solid rgba(196,175,192,.14)}
+.edu h3{font-size:22px;margin:0 0 14px}
+.edu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:15.5px}
+.edu-list strong{color:var(--text);font-weight:600}
+@media (max-width:820px){
+  .t-item{grid-template-columns:1fr;gap:6px}
+  .t-date{padding-top:0}
+  .t-dot{left:-24px;top:7px}
+}
