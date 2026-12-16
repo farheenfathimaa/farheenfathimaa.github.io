@@ -31,4 +31,13 @@
     }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
     sections.forEach((s) => observer.observe(s));
   }
+
+  // Skills table gold spotlight
+  document.querySelectorAll('.skills-table tbody tr').forEach((row) => {
+    row.addEventListener('mousemove', (e) => {
+      const r = row.getBoundingClientRect();
+      row.style.setProperty('--x', (e.clientX - r.left) + 'px');
+      row.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    });
+  });
 })();
