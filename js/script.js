@@ -32,8 +32,8 @@
     sections.forEach((s) => observer.observe(s));
   }
 
-  // Skills table gold spotlight
-  document.querySelectorAll('.skills-table tbody tr').forEach((row) => {
+  // Gold spotlight (skills rows + education rows)
+  document.querySelectorAll('.skills-table tbody tr, .edu-row').forEach((row) => {
     row.addEventListener('mousemove', (e) => {
       const r = row.getBoundingClientRect();
       row.style.setProperty('--x', (e.clientX - r.left) + 'px');
@@ -120,6 +120,44 @@
     if (fill) fill.style.transform = 'scaleY(1)';
     timeline.querySelectorAll('.t-dot').forEach((d) => d.classList.add('is-lit'));
     timeline.querySelectorAll('.t-item').forEach((i) => i.classList.add('is-visible'));
+  }
+
+  // Education card: reveal + underline draw + row stagger
+  const eduCard = document.querySelector('.edu-card');
+  if (eduCard) {
+    const eduRows = Array.from(eduCard.querySelectorAll('.reveal-row'));
+    if (!reduceMotion) {
+      document.documentElement.classList.add('js-anim');
+      // stagger rows (after card appears; underline delay handled in CSS)
+      eduRows.forEach((row, i) => {
+        row.style.transitionDelay = (0.45 + i * 0.15) + 's';
+      });
+      const showEdu = () => {
+        eduCard.classList.add('is-visible');
+      };
+      if ('IntersectionObserver' in window) {
+        const eduObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              showEdu();
+              eduObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        const r = eduCard.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top < vh * 0.9 && r.bottom > 0) {
+          showEdu();
+        } else {
+          eduObs.observe(eduCard);
+        }
+      } else {
+        showEdu();
+      }
+    } else {
+      eduCard.classList.add('is-visible');
+      eduRows.forEach((row) => { row.style.transitionDelay = '0s'; });
+    }
   }
 
   // Projects/Freelance: reveal on scroll (stagger) + count-up
