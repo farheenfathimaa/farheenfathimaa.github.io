@@ -249,5 +249,49 @@
       el.textContent = String(target) + suffix;
     });
   }
+
+  // Contact page: falling leaves (subtle ambient, decorative)
+  const leafLayer = document.querySelector('.leaf-layer');
+  if (leafLayer && !reduceMotion) {
+    const isMobile = window.matchMedia('(max-width: 820px)').matches;
+    const count = isMobile ? 8 : 16;
+    const colors = ['#6F7F55', '#6F7F55', '#6F7F55', '#8A9A6B', '#8A9A6B', '#8A9A6B', '#D4AF6A', '#D4AF6A', '#B8935A', '#B8935A'];
+    const shapes = [
+      '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 C20 6 22 16 12 22 C2 16 4 6 12 2 Z" fill="currentColor"/><path d="M12 4 L12 20" stroke="currentColor" stroke-opacity=".35" stroke-width=".7"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 C22 7 22 17 12 22 C2 17 2 7 12 2 Z" fill="currentColor"/><path d="M12 4 L12 20" stroke="currentColor" stroke-opacity=".35" stroke-width=".7"/><path d="M12 10 C9.5 9 8 8 7 7" stroke="currentColor" stroke-opacity=".2" stroke-width=".6"/></svg>'
+    ];
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    for (let i = 0; i < count; i++) {
+      const size = rand(12, 26);
+      const startX = rand(55, 115);
+      const drift = rand(20, 60);
+      const endX = startX - drift;
+      const duration = rand(16, 30);
+      const delay = -rand(0, duration);
+      const swayDur = rand(3.5, 6.5);
+      const rot = rand(18, 35).toFixed(1);
+      const opacity = rand(0.10, 0.26).toFixed(2);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const blur = (size < 16 && Math.random() > 0.45) ? ' filter:blur(1px);' : '';
+
+      const leaf = document.createElement('span');
+      leaf.className = 'leaf';
+      leaf.style.cssText = `width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;color:${color};--x-start:${startX.toFixed(1)}vw;--x-end:${endX.toFixed(1)}vw;--leaf-opacity:${opacity};`;
+
+      const fall = document.createElement('span');
+      fall.className = 'leaf-fall';
+      fall.style.cssText = `animation-duration:${duration.toFixed(2)}s;animation-delay:${delay.toFixed(2)}s;`;
+
+      const sway = document.createElement('span');
+      sway.className = 'leaf-sway';
+      sway.style.cssText = `--rot:${rot}deg;animation-duration:${swayDur.toFixed(2)}s;animation-delay:${(-rand(0, swayDur)).toFixed(2)}s;${blur}`;
+      sway.innerHTML = shape;
+
+      fall.appendChild(sway);
+      leaf.appendChild(fall);
+      leafLayer.appendChild(leaf);
+    }
+  }
 })();
 
