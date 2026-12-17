@@ -32,8 +32,8 @@
     sections.forEach((s) => observer.observe(s));
   }
 
-  // Gold spotlight (skills rows + education rows)
-  document.querySelectorAll('.skills-table tbody tr, .edu-row').forEach((row) => {
+  // Gold spotlight (skills rows + education card)
+  document.querySelectorAll('.skills-table tbody tr, .edu-card').forEach((row) => {
     row.addEventListener('mousemove', (e) => {
       const r = row.getBoundingClientRect();
       row.style.setProperty('--x', (e.clientX - r.left) + 'px');
