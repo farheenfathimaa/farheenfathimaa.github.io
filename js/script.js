@@ -254,26 +254,28 @@
   const leafLayer = document.querySelector('.leaf-layer');
   if (leafLayer && !reduceMotion) {
     const isMobile = window.matchMedia('(max-width: 820px)').matches;
-    const count = isMobile ? 8 : 16;
+    const count = isMobile ? 10 : 22;
     const colors = ['#6F7F55', '#6F7F55', '#6F7F55', '#8A9A6B', '#8A9A6B', '#8A9A6B', '#D4AF6A', '#D4AF6A', '#B8935A', '#B8935A'];
     const shapes = [
-      '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 C20 6 22 16 12 22 C2 16 4 6 12 2 Z" fill="currentColor"/><path d="M12 4 L12 20" stroke="currentColor" stroke-opacity=".35" stroke-width=".7"/></svg>',
-      '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 C22 7 22 17 12 22 C2 17 2 7 12 2 Z" fill="currentColor"/><path d="M12 4 L12 20" stroke="currentColor" stroke-opacity=".35" stroke-width=".7"/><path d="M12 10 C9.5 9 8 8 7 7" stroke="currentColor" stroke-opacity=".2" stroke-width=".6"/></svg>'
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.5 C20.5 5.5 22.5 15.5 12 22.5 C1.5 15.5 3.5 5.5 12 1.5 Z" fill="currentColor"/><path d="M12 4 V21" stroke="rgba(0,0,0,.28)" stroke-width="0.8" fill="none"/></svg>',
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 C23 7 22.5 17 12 22.5 C1.5 17 1 7 12 2 Z" fill="currentColor"/><path d="M12 4.5 V20.5" stroke="rgba(0,0,0,.28)" stroke-width="0.8" fill="none"/></svg>',
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1 C19 5 21 14 12 23 C3 14 5 5 12 1 Z" fill="currentColor"/><path d="M12 3.5 V21.5" stroke="rgba(0,0,0,.28)" stroke-width="0.8" fill="none"/></svg>'
     ];
     const rand = (min, max) => Math.random() * (max - min) + min;
     for (let i = 0; i < count; i++) {
-      const size = rand(12, 26);
-      const startX = rand(55, 115);
-      const drift = rand(20, 60);
+      // about a quarter small (12-16px), rest 18-34px
+      const size = (i % 4 === 0) ? rand(12, 16) : rand(18, 34);
+      const startX = rand(40, 115);
+      const drift = rand(30, 70);
       const endX = startX - drift;
-      const duration = rand(16, 30);
+      const duration = rand(14, 28);
       const delay = -rand(0, duration);
-      const swayDur = rand(3.5, 6.5);
-      const rot = rand(18, 35).toFixed(1);
-      const opacity = rand(0.10, 0.26).toFixed(2);
+      const swayDur = rand(3.2, 6.0);
+      const rot = rand(20, 40).toFixed(1);
+      const opacity = Math.min(0.42, rand(0.22, 0.42)).toFixed(2);
       const color = colors[Math.floor(Math.random() * colors.length)];
-      const shape = shapes[Math.floor(Math.random() * shapes.length)];
-      const blur = (size < 16 && Math.random() > 0.45) ? ' filter:blur(1px);' : '';
+      const shape = shapes[i % shapes.length];
+      const blur = (size < 17 && Math.random() > 0.35) ? ' filter:blur(1px);' : '';
 
       const leaf = document.createElement('span');
       leaf.className = 'leaf';
