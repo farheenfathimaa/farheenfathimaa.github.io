@@ -163,6 +163,14 @@
   // Projects/Freelance: reveal on scroll (stagger) + count-up
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
   const counters = Array.from(document.querySelectorAll('.countup[data-target]'));
+  if ((revealItems.length || counters.length) && reduceMotion) {
+    // Final state: show numbers immediately
+    counters.forEach((el) => {
+      const target = el.dataset.target || '0';
+      const suffix = el.dataset.suffix || '';
+      el.textContent = String(target) + suffix;
+    });
+  }
   if ((revealItems.length || counters.length) && !reduceMotion) {
     document.documentElement.classList.add('js-anim');
 
