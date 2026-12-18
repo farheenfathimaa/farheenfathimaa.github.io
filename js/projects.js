@@ -156,9 +156,12 @@ const VIDEOS = {
 
   /* ---------- Best work pinned horizontal carousel (desktop only) ---------- */
   var section = document.getElementById("best-work");
+  var sticky = section ? section.querySelector(".bw-sticky") : null;
+  var viewport = document.getElementById("bw-viewport");
   var track = document.getElementById("best-track");
-  if (!section || !track || reduce || small) return;
+  if (!section || !sticky || !viewport || !track || reduce || small) return;
 
+  var header = document.querySelector("header");
   var cards = Array.prototype.slice.call(track.querySelectorAll(".best-card"));
   var count = cards.length; // 6
   var fill = document.getElementById("carousel-progress-fill");
@@ -166,76 +169,98 @@ const VIDEOS = {
   var live = document.getElementById("carousel-live");
   var prev = document.getElementById("prev-card");
   var next = document.getElementById("next-card");
-  var navH = 70;
   var currentIndex = -1;
-  var snapTimer = null;
   var ticking = false;
+  var snapTimer = null;
+  var snapEndTimer = null;
   var snapScrolling = false;
 
-  function metrics() {
-    var sTop = section.getBoundingClientRect().top + window.pageYOffset;
-    var runway = section.offsetHeight;
-    var viewport = window.innerHeight;
-    var span = Math.max(1, runway - viewport);
-    var cardW = cards[0].getBoundingClientRect().width || Math.min(window.innerWidth * 0.88, 1120);
-    var gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 0;
-    var trackLeft = track.getBoundingClientRect().left;
-    var centerOffset = (window.innerWidth / 2) - (trackLeft + cardW / 2);
-    return { sTop: sTop, span: span, cardW: cardW, gap: gap, centerOffset: centerOffset };
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+
+  // All measurements are live, every frame: no cached widths, gaps or offsets.
+  function state() {
+    var rect = section.getBoundingClientRect();
+    var stickyTop = header ? header.offsetHeight : 70;
+    var runway = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+    var scrolled = stickyTop - rect.top;
+    var p = clamp(scrolled / runway, 0, 1);
+    var f = p * (count - 1);
+    var cardWidth = cards[0].offsetWidth;
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return { p: p, f: f, stickyTop: stickyTop, runway: runway, rect: rect, cardWidth: cardWidth, gap: gap };
   }
 
   function render() {
     ticking = false;
-    var m = metrics();
-    var p = Math.min(1, Math.max(0, (window.pageYOffset - m.sTop) / m.span));
-    var f = p * (count - 1);
-    // translate so card round(f)'s center is the screen center
-    var shift = m.centerOffset - f * (m.cardW + m.gap);
+    var m = state();
+    var shift = (viewport.clientWidth - m.cardWidth) / 2 - m.f * (m.cardWidth + m.gap);
     track.style.transform = "translate3d(" + shift + "px,0,0)";
     cards.forEach(function (card, i) {
-      var d = Math.min(1, Math.abs(i - f));
+      var d = Math.min(1, Math.abs(i - m.f));
+      // Scale from the edge facing the active card so neighbours keep peeking in.
+      card.style.transformOrigin = i < m.f ? "right center" : (i > m.f ? "left center" : "center center");
       card.style.transform = "scale(" + (1 - 0.2 * d) + ")";
       card.style.opacity = String(1 - 0.5 * d);
     });
-    if (fill) fill.style.width = (p * 100) + "%";
-    var idx = Math.round(f);
+    if (fill) fill.style.width = (m.p * 100) + "%";
+    var idx = clamp(Math.round(m.f), 0, count - 1);
     if (idx !== currentIndex) {
       currentIndex = idx;
       if (countEl) countEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(count).padStart(2, "0");
       if (live) live.textContent = "Project " + (idx + 1) + " of " + count;
     }
-    if (p > 0 && p < 1) {
+    if (!snapScrolling && m.p > 0.02 && m.p < 0.98) {
       clearTimeout(snapTimer);
       snapTimer = setTimeout(function () {
-        if (!snapScrolling) scrollToCard(Math.round(f));
-      }, 120);
+        if (!snapScrolling) scrollToCard(Math.round(m.f), true);
+      }, 160);
     }
   }
 
-  function scrollToCard(i) {
-    var m = metrics();
-    var target = m.sTop + (i / (count - 1)) * m.span;
-    snapScrolling = true;
-    window.scrollTo({ top: target, behavior: "smooth" });
-    setTimeout(function () { snapScrolling = false; render(); }, 450);
+  function cancelSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = null;
+    if (snapScrolling) {
+      clearTimeout(snapEndTimer);
+      snapScrolling = false;
+    }
   }
 
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(render); }
+  function scrollToCard(i, isSnap) {
+    var m = state();
+    var idx = clamp(i, 0, count - 1);
+    var targetY = window.pageYOffset + m.rect.top - m.stickyTop + (idx / (count - 1)) * m.runway;
+    clearTimeout(snapTimer);
+    snapTimer = null;
+    if (isSnap) snapScrolling = true;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+    clearTimeout(snapEndTimer);
+    snapEndTimer = setTimeout(function () { snapScrolling = false; schedule(); }, 520);
   }
+
+  function onScroll() { schedule(); }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  if (prev) prev.addEventListener("click", function () { scrollToCard(Math.max(0, currentIndex - 1)); });
-  if (next) next.addEventListener("click", function () { scrollToCard(Math.min(count - 1, currentIndex + 1)); });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(viewport);
+
+  if (prev) prev.addEventListener("click", function () { cancelSnap(); scrollToCard(currentIndex - 1, false); });
+  if (next) next.addEventListener("click", function () { cancelSnap(); scrollToCard(currentIndex + 1, false); });
 
   section.addEventListener("keydown", function (e) {
     if (!section.contains(document.activeElement)) return;
-    if (e.key === "ArrowLeft") { e.preventDefault(); scrollToCard(Math.max(0, currentIndex - 1)); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); scrollToCard(Math.min(count - 1, currentIndex + 1)); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      cancelSnap();
+      scrollToCard(currentIndex + (e.key === "ArrowRight" ? 1 : -1), false);
+    }
   });
 
   // Horizontal wheel gestures -> vertical scroll
   section.addEventListener("wheel", function (e) {
+    cancelSnap();
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
       e.preventDefault();
       window.scrollBy(0, e.deltaX);
@@ -245,9 +270,11 @@ const VIDEOS = {
   // Touch swipes -> vertical scroll
   var touchX = 0, touchY = 0;
   section.addEventListener("touchstart", function (e) {
+    cancelSnap();
     if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
   }, { passive: true });
   section.addEventListener("touchmove", function (e) {
+    cancelSnap();
     if (e.touches.length !== 1) return;
     var dx = e.touches[0].clientX - touchX;
     var dy = e.touches[0].clientY - touchY;
@@ -259,6 +286,5 @@ const VIDEOS = {
     }
   }, { passive: false });
 
-  render();
-  window.addEventListener("load", onScroll, { once: true });
+  schedule();
 })();
