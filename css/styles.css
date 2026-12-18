@@ -312,7 +312,7 @@ body:has(.edu-card) footer{border-top:none}
 .cat-right .cat-head{justify-content:flex-end}
 .cat-right .cat-line::before{transform-origin:right}
 .cat-right .cat-bead{left:auto;right:0;transform:translate(50%,-50%)}
-.cat-right .cat-cards{flex-direction:row-reverse;justify-content:flex-end}
+.cat-right .cat-cards{flex-direction:row-reverse;justify-content:flex-start}
 .more-repos{margin-top:44px;display:flex;justify-content:center}
 
 @media (max-width:1100px){
