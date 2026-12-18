@@ -326,7 +326,7 @@ body:has(.edu-card) footer{border-top:none}
   .carousel-progress{flex:1;max-width:180px}
   .best-track{overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 20px 20px;scrollbar-width:none;-ms-overflow-style:none;transform:none!important}
   .best-track::-webkit-scrollbar{display:none}
-  .best-card{flex:0 0 86vw;width:86vw;height:auto;min-height:0;scroll-snap-align:center;transform:none!important;opacity:1!important}
+  .best-card{flex:0 0 86vw;width:86vw;height:auto;min-height:0;min-height:auto;scroll-snap-align:center;transform:none!important;opacity:1!important}
   .best-card-inner{grid-template-columns:1fr;padding:20px;overflow:visible}
   .featured-title{font-size:38px}
   .featured-summary{font-size:17px}
