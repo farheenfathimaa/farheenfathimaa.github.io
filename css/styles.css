@@ -245,6 +245,11 @@ body:has(.edu-card) footer{border-top:none}
 .proj-section{padding-top:28px}
 .section-head{margin-bottom:28px}
 .section-head .hint{margin:8px 0 0}
+.more-projects.blk{border-top:none}
+.more-projects .section-head{text-align:center;margin-bottom:0}
+.more-projects .section-head h2{font-size:clamp(34px,4.4vw,56px);line-height:1}
+.more-projects .section-head .hint{font-size:13px;color:var(--gold);margin:12px 0 0;letter-spacing:.02em}
+.more-projects .section-head + .cat-block{margin-top:80px}
 
 /* Best work pinned carousel */
 .bw{--nav-h:70px;height:calc(5 * 90vh + 100vh);position:relative}
@@ -292,7 +297,7 @@ body:has(.edu-card) footer{border-top:none}
 /* More projects grouped blocks */
 .cat-block{margin-top:64px}
 .cat-head{display:flex;align-items:baseline;gap:16px}
-.cat-title{font-size:clamp(30px,4.2vw,52px);line-height:1.1;margin:0}
+.cat-title{font-size:clamp(26px,3.2vw,40px);line-height:1.1;margin:0}
 .cat-count{font-size:14px;color:var(--gold);white-space:nowrap}
 .cat-line{display:block;position:relative;height:1px;width:100%;margin:14px 0 26px;background:rgba(10,5,12,0)}
 .cat-line::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
