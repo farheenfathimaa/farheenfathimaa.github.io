@@ -112,6 +112,48 @@ const VIDEOS = {
     });
   }
 
+  /* ---------- Best work card inner entrance (desktop only) ---------- */
+  if (!reduce && !small) {
+    var sectionForAnim = document.getElementById("best-work");
+    if (sectionForAnim) {
+      var inners = Array.prototype.slice.call(sectionForAnim.querySelectorAll(".best-card-inner"));
+      var revealInners = function () {
+        inners.forEach(function (el, i) {
+          el.style.transitionDelay = (i * 130) + "ms";
+          el.classList.add("in-view");
+        });
+      };
+      if ("IntersectionObserver" in window) {
+        var innerObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { revealInners(); innerObs.disconnect(); }
+          });
+        }, { threshold: 0.12 });
+        innerObs.observe(sectionForAnim);
+      } else { revealInners(); }
+    }
+  }
+
+  /* ---------- More-projects block entrance ---------- */
+  var blocks = Array.prototype.slice.call(document.querySelectorAll(".cat-block"));
+  if (!reduce && blocks.length) {
+    blocks.forEach(function (block) {
+      var cards = Array.prototype.slice.call(block.querySelectorAll(".project-card"));
+      cards.forEach(function (card, i) {
+        card.style.setProperty("--card-delay", (i * 200) + "ms");
+      });
+      var reveal = function () { block.classList.add("in-view"); };
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { reveal(); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.25 });
+        obs.observe(block);
+      } else { reveal(); }
+    });
+  }
+
   /* ---------- Best work pinned horizontal carousel (desktop only) ---------- */
   var section = document.getElementById("best-work");
   var track = document.getElementById("best-track");

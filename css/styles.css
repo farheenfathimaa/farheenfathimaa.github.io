@@ -362,3 +362,23 @@ body:has(.edu-card) footer{border-top:none}
 @media (prefers-reduced-motion:reduce){
   .carousel-controls{display:none}
 }
+
+/* Entrance animations */
+.best-card-inner{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.best-card-inner.in-view{opacity:1;transform:none}
+.cat-title{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-60px);transition:opacity .8s ease,clip-path .8s ease,transform .8s ease}
+.cat-right .cat-title{clip-path:inset(0 0 0 100%);transform:translateX(60px)}
+.cat-line::before{transition:transform 1s ease}
+.cat-bead{transition:left 1s ease,right 1s ease,opacity .3s ease .75s}
+.project-card{opacity:0;transform:translateX(-140px) rotate(-2.5deg);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.9,.25,1.08) var(--card-delay,0ms),transform .9s cubic-bezier(.2,.9,.25,1.08) var(--card-delay,0ms),filter .9s cubic-bezier(.2,.9,.25,1.08) var(--card-delay,0ms),border-color .25s ease,background-color .25s ease}
+.cat-right .project-card{transform:translateX(140px) rotate(2.5deg)}
+.cat-block.in-view .cat-title{opacity:1;clip-path:inset(0);transform:none}
+.cat-block.in-view .cat-line::before{transform:scaleX(1)}
+.cat-block.in-view .cat-bead{opacity:0}
+.cat-block.in-view.cat-left .cat-bead{left:100%}
+.cat-block.in-view.cat-right .cat-bead{right:100%}
+.cat-block.in-view .project-card{opacity:1;transform:none;filter:blur(0)}
+@media (prefers-reduced-motion:reduce){
+  .best-card-inner,.cat-title,.cat-line::before,.cat-bead,.project-card{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
+  .cat-line::before{transform:scaleX(1)!important}
+}
