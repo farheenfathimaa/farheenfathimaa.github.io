@@ -60,148 +60,206 @@
 </div>
 </section>
 
-<section class="blk proj-section" aria-labelledby="selected-work-title">
-  <div class="section-head">
-    <h2 class="serif" id="selected-work-title">Selected work</h2>
-  </div>
-  <div class="featured-list">
-
-    <article class="featured-row reveal" data-slug="procureflow">
-      <div class="featured-num mono">01</div>
-      <button class="featured-media" type="button" data-video-trigger="procureflow" aria-label="Play ProcureFlow demo video">
-        <img src="assets/projects/procureflow.jpg" loading="lazy" alt="ProcureFlow project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="media-fallback" style="display:none"><span class="serif">ProcureFlow</span></div>
-        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
-      </button>
-      <div class="featured-body">
-        <p class="featured-date mono">Nov 2026</p>
-        <h3 class="featured-title serif">ProcureFlow</h3>
-        <p class="featured-summary">A multi-agent procurement assistant. An orchestrator splits purchase requests across Supplier, Policy and Budget agents, grounds answers with hybrid RAG and citations, and pauses for human approval before acting.</p>
-        <div class="result-chips">
-          <span class="chip">3 specialist agents</span>
-          <span class="chip">Hybrid RAG with citations</span>
-          <span class="chip">Human approval gate</span>
-        </div>
-        <div class="stack-chips">
-          <span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">pgvector</span><span class="chip">Redis</span><span class="chip">RAGAS</span>
-        </div>
-        <div class="featured-actions">
-          <button class="contact-btn watch-btn" type="button" data-video-trigger="procureflow">Watch demo</button>
-          <span class="demo-soon muted" hidden>Demo coming soon</span>
-          <a class="text-link" href="https://github.com/farheenfathimaa/procureflow-langgraph-agents" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
-        </div>
+<section class="best-work-runway" id="best-work" aria-labelledby="best-work-title">
+  <div class="best-work-sticky">
+    <div class="best-top">
+      <h2 class="serif" id="best-work-title">Best work</h2>
+      <div class="carousel-controls" aria-label="Carousel controls">
+        <span class="carousel-count mono" id="carousel-count" aria-hidden="true">01 / 06</span>
+        <div class="carousel-progress" aria-hidden="true"><span id="carousel-progress-fill"></span></div>
+        <button class="carousel-arrow" id="prev-card" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="carousel-arrow" id="next-card" type="button" aria-label="Next project">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
-    </article>
+    </div>
+    <div class="best-track" id="best-track">
+      <article class="best-card" data-slug="procureflow" data-index="0">
+        <div class="best-card-inner">
+          <div class="best-left">
+            <button class="featured-media" type="button" data-video-trigger="procureflow" aria-label="Play ProcureFlow demo video">
+              <img src="assets/projects/procureflow.jpg" loading="lazy" alt="ProcureFlow project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <span class="media-fallback" style="display:none"><span class="serif">ProcureFlow</span></span>
+              <span class="play-btn" aria-hidden="true" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
+            </button>
+            <div class="result-chips">
+              <span class="chip">3 specialist agents</span>
+              <span class="chip">Hybrid RAG with citations</span>
+              <span class="chip">Human approval gate</span>
+            </div>
+            <div class="stack-chips">
+              <span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">pgvector</span><span class="chip">Redis</span><span class="chip">RAGAS</span>
+            </div>
+          </div>
+          <div class="best-right">
+            <p class="best-index mono">01 / 06</p>
+            <p class="featured-date mono">Nov 2026</p>
+            <h3 class="featured-title serif">ProcureFlow</h3>
+            <p class="featured-summary">A multi-agent procurement assistant. An orchestrator splits purchase requests across Supplier, Policy and Budget agents, grounds answers with hybrid RAG and citations, and pauses for human approval before acting.</p>
+            <div class="featured-actions">
+              <button class="contact-btn watch-btn" type="button" data-video-trigger="procureflow">Watch demo</button>
+              <a class="text-link" href="https://github.com/farheenfathimaa/procureflow-langgraph-agents" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-    <article class="featured-row reveal" data-slug="voice-agent">
-      <div class="featured-num mono">02</div>
-      <button class="featured-media" type="button" data-video-trigger="voice-agent" aria-label="Play Voice Agent demo video">
-        <img src="assets/projects/voice-agent.jpg" loading="lazy" alt="Voice Agent project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="media-fallback" style="display:none"><span class="serif">Voice Agent</span></div>
-        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
-      </button>
-      <div class="featured-body">
-        <p class="featured-date mono">Oct 2026</p>
-        <h3 class="featured-title serif">Voice Agent</h3>
-        <p class="featured-summary">A support agent that answers real phone calls. Streaming speech-to-text, a RAG-grounded LLM and text-to-speech run over a live WebSocket, with barge-in support and a hand-off to a human when confidence is low.</p>
-        <div class="result-chips">
-          <span class="chip">93 passing tests</span>
-          <span class="chip">25-scenario eval</span>
-          <span class="chip">p50/p95 latency metrics</span>
+      <article class="best-card" data-slug="voice-agent" data-index="1">
+        <div class="best-card-inner">
+          <div class="best-left">
+            <button class="featured-media" type="button" data-video-trigger="voice-agent" aria-label="Play Voice Agent demo video">
+              <img src="assets/projects/voice-agent.jpg" loading="lazy" alt="Voice Agent project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <span class="media-fallback" style="display:none"><span class="serif">Voice Agent</span></span>
+              <span class="play-btn" aria-hidden="true" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
+            </button>
+            <div class="result-chips">
+              <span class="chip">93 passing tests</span>
+              <span class="chip">25-scenario eval</span>
+              <span class="chip">p50/p95 latency metrics</span>
+            </div>
+            <div class="stack-chips">
+              <span class="chip">Twilio</span><span class="chip">FastAPI</span><span class="chip">FAISS</span><span class="chip">WebSockets</span><span class="chip">LiteLLM</span>
+            </div>
+          </div>
+          <div class="best-right">
+            <p class="best-index mono">02 / 06</p>
+            <p class="featured-date mono">Oct 2026</p>
+            <h3 class="featured-title serif">Voice Agent</h3>
+            <p class="featured-summary">A support agent that answers real phone calls. Streaming speech-to-text, a RAG-grounded LLM and text-to-speech run over a live WebSocket, with barge-in support and a hand-off to a human when confidence is low.</p>
+            <div class="featured-actions">
+              <button class="contact-btn watch-btn" type="button" data-video-trigger="voice-agent">Watch demo</button>
+              <a class="text-link" href="https://github.com/farheenfathimaa/voice-agent-twilio" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </div>
-        <div class="stack-chips">
-          <span class="chip">Twilio</span><span class="chip">FastAPI</span><span class="chip">FAISS</span><span class="chip">WebSockets</span><span class="chip">LiteLLM</span>
-        </div>
-        <div class="featured-actions">
-          <button class="contact-btn watch-btn" type="button" data-video-trigger="voice-agent">Watch demo</button>
-          <span class="demo-soon muted" hidden>Demo coming soon</span>
-          <a class="text-link" href="https://github.com/farheenfathimaa/voice-agent-twilio" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="featured-row reveal" data-slug="adk-orchestrator">
-      <div class="featured-num mono">03</div>
-      <button class="featured-media" type="button" data-video-trigger="adk-orchestrator" aria-label="Play ADK CX Support Orchestrator demo video">
-        <img src="assets/projects/adk-orchestrator.jpg" loading="lazy" alt="ADK CX Support Orchestrator project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="media-fallback" style="display:none"><span class="serif">ADK CX Support Orchestrator</span></div>
-        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
-      </button>
-      <div class="featured-body">
-        <p class="featured-date mono">Sep 2026</p>
-        <h3 class="featured-title serif">ADK CX Support Orchestrator</h3>
-        <p class="featured-summary">A multi-agent customer-support triage system. It skips the specialist agents when confidence is 0.6 or higher, which saves about 60% of LLM cost, then runs a draft-and-critic loop of up to 3 rounds before replying.</p>
-        <div class="result-chips">
-          <span class="chip">~60% LLM cost saved</span>
-          <span class="chip">16 unit tests</span>
-          <span class="chip">Draft-Critic loop</span>
-        </div>
-        <div class="stack-chips">
-          <span class="chip">Google ADK</span><span class="chip">Gemini</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">GCP</span>
-        </div>
-        <div class="featured-actions">
-          <button class="contact-btn watch-btn" type="button" data-video-trigger="adk-orchestrator">Watch demo</button>
-          <span class="demo-soon muted" hidden>Demo coming soon</span>
-          <a class="text-link" href="https://github.com/farheenfathimaa/adk-cx-support-orchestrator" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="featured-row reveal" data-slug="litellm-router">
-      <div class="featured-num mono">04</div>
-      <button class="featured-media" type="button" data-video-trigger="litellm-router" aria-label="Play LiteLLM Guardrail Router demo video">
-        <img src="assets/projects/litellm-router.jpg" loading="lazy" alt="LiteLLM Guardrail Router project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="media-fallback" style="display:none"><span class="serif">LiteLLM Guardrail Router</span></div>
-        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
-      </button>
-      <div class="featured-body">
-        <p class="featured-date mono">Sep 2026</p>
-        <h3 class="featured-title serif">LiteLLM Guardrail Router</h3>
-        <p class="featured-summary">A FastAPI gateway that sends LLM requests to AWS Bedrock and falls back to Groq or Gemini on outages or rate limits. Regex guardrails catch prompt injection and system-prompt leaks without an extra LLM call, and every request logs tokens and cost by provider.</p>
-        <div class="result-chips">
-          <span class="chip">Bedrock plus 2 fallbacks</span>
-          <span class="chip">Guardrails without an extra LLM call</span>
-          <span class="chip">Per-request cost logging</span>
+      <article class="best-card" data-slug="adk-orchestrator" data-index="2">
+        <div class="best-card-inner">
+          <div class="best-left">
+            <button class="featured-media" type="button" data-video-trigger="adk-orchestrator" aria-label="Play ADK CX Support Orchestrator demo video">
+              <img src="assets/projects/adk-orchestrator.jpg" loading="lazy" alt="ADK CX Support Orchestrator project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <span class="media-fallback" style="display:none"><span class="serif">ADK CX Support Orchestrator</span></span>
+              <span class="play-btn" aria-hidden="true" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
+            </button>
+            <div class="result-chips">
+              <span class="chip">~60% LLM cost saved</span>
+              <span class="chip">16 unit tests</span>
+              <span class="chip">Draft-Critic loop</span>
+            </div>
+            <div class="stack-chips">
+              <span class="chip">Google ADK</span><span class="chip">Gemini</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">GCP</span>
+            </div>
+          </div>
+          <div class="best-right">
+            <p class="best-index mono">03 / 06</p>
+            <p class="featured-date mono">Sep 2026</p>
+            <h3 class="featured-title serif">ADK CX Support Orchestrator</h3>
+            <p class="featured-summary">A multi-agent customer-support triage system. It skips the specialist agents when confidence is 0.6 or higher, which saves about 60% of LLM cost, then runs a draft-and-critic loop of up to 3 rounds before replying.</p>
+            <div class="featured-actions">
+              <button class="contact-btn watch-btn" type="button" data-video-trigger="adk-orchestrator">Watch demo</button>
+              <a class="text-link" href="https://github.com/farheenfathimaa/adk-cx-support-orchestrator" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </div>
-        <div class="stack-chips">
-          <span class="chip">LiteLLM</span><span class="chip">FastAPI</span><span class="chip">AWS Bedrock</span><span class="chip">Groq</span><span class="chip">Gemini</span>
-        </div>
-        <div class="featured-actions">
-          <button class="contact-btn watch-btn" type="button" data-video-trigger="litellm-router">Watch demo</button>
-          <span class="demo-soon muted" hidden>Demo coming soon</span>
-          <a class="text-link" href="https://github.com/farheenfathimaa/litellm-guardrail-router" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="featured-row reveal" data-slug="gcp-mlops">
-      <div class="featured-num mono">05</div>
-      <button class="featured-media" type="button" data-video-trigger="gcp-mlops" aria-label="Play GCP MLOps Pipeline demo video">
-        <img src="assets/projects/gcp-mlops.jpg" loading="lazy" alt="GCP MLOps Pipeline project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="media-fallback" style="display:none"><span class="serif">GCP MLOps Pipeline</span></div>
-        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
-      </button>
-      <div class="featured-body">
-        <p class="featured-date mono">Jun 2026</p>
-        <h3 class="featured-title serif">GCP MLOps Pipeline</h3>
-        <p class="featured-summary">An end-to-end MLOps pipeline: BigQuery ingestion, Vertex AI training, a Kubeflow pipeline for registry and deployment, and Vertex AI monitoring for skew and drift. A GitHub Actions workflow builds and submits it on every push.</p>
-        <div class="result-chips">
-          <span class="chip">BigQuery to monitored endpoint</span>
-          <span class="chip">Drift monitoring</span>
-          <span class="chip">CI/CD with Workload Identity</span>
+      <article class="best-card" data-slug="litellm-router" data-index="3">
+        <div class="best-card-inner">
+          <div class="best-left">
+            <button class="featured-media" type="button" data-video-trigger="litellm-router" aria-label="Play LiteLLM Guardrail Router demo video">
+              <img src="assets/projects/litellm-router.jpg" loading="lazy" alt="LiteLLM Guardrail Router project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <span class="media-fallback" style="display:none"><span class="serif">LiteLLM Guardrail Router</span></span>
+              <span class="play-btn" aria-hidden="true" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
+            </button>
+            <div class="result-chips">
+              <span class="chip">Bedrock plus 2 fallbacks</span>
+              <span class="chip">Guardrails without an extra LLM call</span>
+              <span class="chip">Per-request cost logging</span>
+            </div>
+            <div class="stack-chips">
+              <span class="chip">LiteLLM</span><span class="chip">FastAPI</span><span class="chip">AWS Bedrock</span><span class="chip">Groq</span><span class="chip">Gemini</span>
+            </div>
+          </div>
+          <div class="best-right">
+            <p class="best-index mono">04 / 06</p>
+            <p class="featured-date mono">Sep 2026</p>
+            <h3 class="featured-title serif">LiteLLM Guardrail Router</h3>
+            <p class="featured-summary">A FastAPI gateway that sends LLM requests to AWS Bedrock and falls back to Groq or Gemini on outages or rate limits. Regex guardrails catch prompt injection and system-prompt leaks without an extra LLM call, and every request logs tokens and cost by provider.</p>
+            <div class="featured-actions">
+              <button class="contact-btn watch-btn" type="button" data-video-trigger="litellm-router">Watch demo</button>
+              <a class="text-link" href="https://github.com/farheenfathimaa/litellm-guardrail-router" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </div>
-        <div class="stack-chips">
-          <span class="chip">Vertex AI</span><span class="chip">BigQuery</span><span class="chip">Kubeflow</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span>
-        </div>
-        <div class="featured-actions">
-          <button class="contact-btn watch-btn" type="button" data-video-trigger="gcp-mlops">Watch demo</button>
-          <span class="demo-soon muted" hidden>Demo coming soon</span>
-          <a class="text-link" href="https://github.com/farheenfathimaa/GCP_ML_Pipeline" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </article>
+      </article>
 
-  </div>
-</section>
+      <article class="best-card" data-slug="gcp-mlops" data-index="4">
+        <div class="best-card-inner">
+          <div class="best-left">
+            <button class="featured-media" type="button" data-video-trigger="gcp-mlops" aria-label="Play GCP MLOps Pipeline demo video">
+              <img src="assets/projects/gcp-mlops.jpg" loading="lazy" alt="GCP MLOps Pipeline project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <span class="media-fallback" style="display:none"><span class="serif">GCP MLOps Pipeline</span></span>
+              <span class="play-btn" aria-hidden="true" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
+            </button>
+            <div class="result-chips">
+              <span class="chip">BigQuery to monitored endpoint</span>
+              <span class="chip">Drift monitoring</span>
+              <span class="chip">CI/CD with Workload Identity</span>
+            </div>
+            <div class="stack-chips">
+              <span class="chip">Vertex AI</span><span class="chip">BigQuery</span><span class="chip">Kubeflow</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span>
+            </div>
+          </div>
+          <div class="best-right">
+            <p class="best-index mono">05 / 06</p>
+            <p class="featured-date mono">Jun 2026</p>
+            <h3 class="featured-title serif">GCP MLOps Pipeline</h3>
+            <p class="featured-summary">An end-to-end MLOps pipeline: BigQuery ingestion, Vertex AI training, a Kubeflow pipeline for registry and deployment, and Vertex AI monitoring for skew and drift. A GitHub Actions workflow builds and submits it on every push.</p>
+            <div class="featured-actions">
+              <button class="contact-btn watch-btn" type="button" data-video-trigger="gcp-mlops">Watch demo</button>
+              <a class="text-link" href="https://github.com/farheenfathimaa/GCP_ML_Pipeline" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="best-card" data-slug="lidar" data-index="5">
+        <div class="best-card-inner">
+          <div class="best-left">
+            <button class="featured-media" type="button" data-video-trigger="lidar" aria-label="Play LiDAR Powerline Clearance demo video">
+              <img src="assets/projects/lidar.jpg" loading="lazy" alt="LiDAR Powerline Clearance project demo thumbnail" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <span class="media-fallback" style="display:none"><span class="serif">LiDAR Powerline Clearance</span></span>
+              <span class="play-btn" aria-hidden="true" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg></span>
+            </button>
+            <div class="result-chips">
+              <span class="chip">Offline synthetic demo</span>
+              <span class="chip">80%+ test coverage gate</span>
+              <span class="chip">Docker and GitHub Actions CI</span>
+            </div>
+            <div class="stack-chips">
+              <span class="chip">GeoPandas</span><span class="chip">Shapely</span><span class="chip">SciPy</span><span class="chip">Folium</span><span class="chip">Docker</span>
+            </div>
+          </div>
+          <div class="best-right">
+            <p class="best-index mono">06 / 06</p>
+            <p class="featured-date mono">Dec 2026</p>
+            <h3 class="featured-title serif">LiDAR Powerline Clearance</h3>
+            <p class="featured-summary">A Python tool that screens LiDAR point clouds for vegetation too close to overhead power lines. It computes true 3D clearances with a spatial index, ranks the riskiest spans, and writes GeoJSON, an interactive map and a report. A screening demo, not an engineering-grade model.</p>
+            <div class="featured-actions">
+              <button class="contact-btn watch-btn" type="button" data-video-trigger="lidar">Watch demo</button>
+              <a class="text-link" href="https://github.com/farheenfathimaa/lidar-powerline-clearance" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+</div><!-- track -->
+  </div><!-- sticky -->
+</section><!-- runway -->
+<div class="sr-live" id="carousel-live" aria-live="polite" aria-atomic="true"></div>
+
 <section class="blk proj-section" aria-labelledby="more-work-title">
   <div class="section-head">
     <h2 class="serif" id="more-work-title">More projects</h2>
