@@ -346,3 +346,6 @@ body:has(.edu-card) footer{border-top:none}
 @media (prefers-reduced-motion:reduce){
   .best-card,.best-card *,.project-card,.project-card::before,.text-link,.video-modal-dialog{transition:none!important;animation:none!important}
 }
+@media (prefers-reduced-motion:reduce){
+  .carousel-controls{display:none}
+}
