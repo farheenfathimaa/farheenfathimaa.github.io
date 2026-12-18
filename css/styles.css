@@ -239,3 +239,10 @@ body:has(.edu-card) footer{border-top:none}
   0%{transform:translateX(-16px) rotate(calc(var(--rot) * -1))}
   100%{transform:translateX(16px) rotate(var(--rot))}
 }
+
+
+/* Projects page */
+.page-head h1{font-size:clamp(50px,9.8vw,126px);line-height:.95;letter-spacing:-.03em;margin:0 0 16px}
+.proj-section{padding-top:28px}
+.section-head{margin-bottom:28px}
+.section-head .hint{margin:8px 0 0}
