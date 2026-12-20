@@ -327,7 +327,15 @@ body:has(.edu-card) footer{border-top:none}
 .cat-right .cat-line::before{transform-origin:right}
 .cat-right .cat-bead{left:auto;right:0;transform:translate(50%,-50%)}
 .cat-right .cat-cards{flex-direction:row-reverse;justify-content:flex-start}
-.more-repos{margin-top:44px;display:flex;justify-content:center}
+.more-repos{margin:40px auto 120px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.more-repos-line{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0;color:var(--text)}
+.more-repos-sub{font-size:16px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.more-repos .contact-btn{margin-top:28px}
+.js-anim .more-repos.reveal{opacity:1;transform:none;transition:none}
+.js-anim .more-repos .more-repos-line,.js-anim .more-repos .more-repos-sub,.js-anim .more-repos .contact-btn{opacity:0;transform:translateY(18px)}
+.js-anim .more-repos.is-visible .more-repos-line,.js-anim .more-repos.is-visible .more-repos-sub{opacity:1;transform:none;animation:moreReveal .7s ease backwards}
+.js-anim .more-repos.is-visible .contact-btn{opacity:1;transform:none;animation:moreReveal .7s ease 150ms backwards}
+@keyframes moreReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 @media (max-width:1100px){
   .best-card-inner{gap:18px;padding:20px}
@@ -349,6 +357,7 @@ body:has(.edu-card) footer{border-top:none}
   .featured-title{font-size:38px}
   .featured-summary{font-size:17px}
   .cat-block{margin-top:48px}
+  .more-repos{margin-top:0;margin-bottom:80px}
   .cat-cards{flex-direction:column;align-items:stretch}
   .cat-right .cat-cards{flex-direction:column;align-items:stretch}
   .project-card{width:100%;flex:0 0 100%;max-width:100%}
@@ -423,4 +432,5 @@ body:has(.edu-card) footer{border-top:none}
   .best-card-inner,.cat-title,.cat-line::before,.cat-bead,.project-card{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important;animation:none!important}
   .cat-line::before{transform:scaleX(1)!important}
   .slide-layer{transition:none!important}
+  .js-anim .more-repos .more-repos-line,.js-anim .more-repos .more-repos-sub,.js-anim .more-repos .contact-btn{opacity:1!important;transform:none!important;animation:none!important}
 }
