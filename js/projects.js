@@ -1,4 +1,4 @@
-/* Projects page: demo links + pinned carousel.
+/* Projects page: demo links + image slideshow + pinned carousel.
    EDIT HERE: paste a YouTube video ID or full YouTube URL for each project.
    Leave "" to keep "Watch demo" visible but show a "Demo video coming soon." toast. */
 const VIDEOS = {
@@ -8,6 +8,29 @@ const VIDEOS = {
   "litellm-router": "",
   "gcp-mlops": "",
   "lidar": ""
+};
+
+// One or more slides per project. "src" is shown in the card; "full" is used by the gallery.
+const IMAGES = {
+  "procureflow": [
+    { src: "assets/procureflow-assets/procureflow.png", full: "assets/procureflow-assets/architecture-full.png", alt: "ProcureFlow architecture diagram", caption: "Architecture" },
+    { src: "assets/procureflow-assets/request-lifecycle.png", full: "assets/procureflow-assets/request-lifecycle.png", alt: "ProcureFlow request lifecycle sequence diagram", caption: "Request lifecycle: request, approval pause, resume" }
+  ],
+  "voice-agent": [
+    { src: "assets/projects/voice-agent.jpg", full: "assets/projects/voice-agent.jpg", alt: "Voice Agent project thumbnail", caption: "Overview" }
+  ],
+  "adk-orchestrator": [
+    { src: "assets/projects/adk-orchestrator.jpg", full: "assets/projects/adk-orchestrator.jpg", alt: "ADK CX Support Orchestrator project thumbnail", caption: "Overview" }
+  ],
+  "litellm-router": [
+    { src: "assets/projects/litellm-router.jpg", full: "assets/projects/litellm-router.jpg", alt: "LiteLLM Guardrail Router project thumbnail", caption: "Overview" }
+  ],
+  "gcp-mlops": [
+    { src: "assets/projects/gcp-mlops.jpg", full: "assets/projects/gcp-mlops.jpg", alt: "GCP MLOps Pipeline project thumbnail", caption: "Overview" }
+  ],
+  "lidar": [
+    { src: "assets/projects/lidar.jpg", full: "assets/projects/lidar.jpg", alt: "LiDAR Powerline Clearance project thumbnail", caption: "Overview" }
+  ]
 };
 
 (function () {
@@ -60,6 +83,120 @@ const VIDEOS = {
       });
     }
   });
+
+  /* ---------- Image slideshow ---------- */
+  var galleryOpen = false;
+    function preload(src) { if (!src) return; var img = new Image(); img.src = src; }
+
+  var slideshows = [];
+  document.querySelectorAll(".best-card[data-slug]").forEach(function (card) {
+    var slug = card.getAttribute("data-slug");
+    var media = card.querySelector(".featured-media");
+    if (!media) return;
+    var slides = (IMAGES[slug] && IMAGES[slug].length) ? IMAGES[slug] : [{ src: "", full: "", alt: card.querySelector(".featured-title") ? card.querySelector(".featured-title").textContent : "Project image", caption: "Overview" }];
+    var dotsWrap = media.querySelector(".slide-dots");
+    var countText = media.querySelector(".image-count-text");
+    var fallback = media.querySelector(".media-fallback");
+    var firstImg = media.querySelector(".slide-layer img");
+
+    // Normalize existing first image to config when available
+    if (slides[0].src && firstImg) { firstImg.src = slides[0].src; firstImg.alt = slides[0].alt || ""; }
+
+    // Build layers
+    var layers = Array.prototype.slice.call(media.querySelectorAll(".slide-layer"));
+    for (var i = 1; i < slides.length; i++) {
+      var layer = document.createElement("span");
+      layer.className = "slide-layer";
+      var img = document.createElement("img");
+      img.src = slides[i].src;
+      img.alt = slides[i].alt || "";
+      img.loading = "lazy";
+      img.onerror = function () { this.style.display = "none"; };
+      layer.appendChild(img);
+      media.insertBefore(layer, dotsWrap || countText || null);
+      layers.push(layer);
+    }
+    if (!slides[0].src && fallback) { fallback.style.display = "flex"; if (firstImg) firstImg.style.display = "none"; }
+
+    // Dots
+    if (dotsWrap) {
+      dotsWrap.innerHTML = "";
+      slides.forEach(function (_, di) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slide-dot" + (di === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "Show image " + (di + 1));
+        dot.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); api.go(di, true); });
+        dotsWrap.appendChild(dot);
+      });
+      dotsWrap.style.display = slides.length > 1 ? "" : "none";
+    }
+    if (countText) {
+      countText.textContent = "View " + slides.length + " image" + (slides.length === 1 ? "" : "s");
+      var pill = media.querySelector(".image-count-pill");
+      if (pill) pill.style.display = slides.length > 1 ? "" : "none";
+    }
+
+    var api = {
+      slug: slug, card: card, media: media, slides: slides, layers: layers, dots: dotsWrap ? Array.prototype.slice.call(dotsWrap.querySelectorAll(".slide-dot")) : [],
+      index: 0, timer: null, hovering: false, active: false
+    };
+    api.show = function (n, announce) {
+      api.index = (n + slides.length) % slides.length;
+      api.layers.forEach(function (l, li) { l.classList.toggle("is-active", li === api.index); });
+      api.dots.forEach(function (d, di) { d.classList.toggle("is-active", di === api.index); });
+      preload((slides[(api.index + 1) % slides.length] || {}).src);
+    };
+    api.stop = function () { clearInterval(api.timer); api.timer = null; };
+    api.canRun = function () { return !reduce && slides.length > 1 && api.active && !api.hovering && !galleryOpen; };
+    api.start = function () {
+      api.stop();
+      if (!api.canRun()) return;
+      api.timer = setInterval(function () { if (api.canRun()) api.show(api.index + 1); else api.stop(); }, 3500);
+    };
+    api.go = function (n, user) {
+      api.show(n);
+      if (user) { api.stop(); api.start(); }
+    };
+    api.setActive = function (on) {
+      if (on === api.active) return;
+      api.active = on;
+      if (on) { api.show(0); api.start(); }
+      else { api.stop(); api.show(0); }
+    };
+
+    media.addEventListener("mouseenter", function () { api.hovering = true; api.stop(); });
+    media.addEventListener("mouseleave", function () { api.hovering = false; api.start(); });
+    media.addEventListener("focusin", function () { api.hovering = true; api.stop(); });
+    media.addEventListener("focusout", function () { api.hovering = false; api.start(); });
+
+    // Default paused at first slide until activated.
+    api.show(0);
+    slideshows.push(api);
+  });
+
+  function setActiveBySlug(activeSlug) {
+    slideshows.forEach(function (s) { s.setActive(s.slug === activeSlug); });
+  }
+  window.__setActiveSlideSlug = setActiveBySlug;
+  window.__pauseSlideshows = function (paused) { galleryOpen = paused; slideshows.forEach(function (s) { if (paused) s.stop(); else if (s.active) s.start(); }); };
+
+  // Mobile / reduced-motion fallback: activate the card that is >=60% visible.
+  function enableMobileSlideObserver() {
+    if ("IntersectionObserver" in window) {
+      var vis = new Map();
+      var mobObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { vis.set(entry.target.getAttribute("data-slug"), entry.intersectionRatio); });
+        var best = null, bestR = 0;
+        vis.forEach(function (r, slug) { if (r > bestR) { bestR = r; best = slug; } });
+        setActiveBySlug(bestR >= 0.6 ? best : null);
+      }, { threshold: [0, 0.25, 0.6, 0.9] });
+      document.querySelectorAll(".best-card[data-slug]").forEach(function (c) { mobObs.observe(c); });
+    } else {
+      setActiveBySlug(slideshows[0] ? slideshows[0].slug : null);
+    }
+  }
+  if (small) enableMobileSlideObserver();
 
   /* ---------- Gold hover spotlight ---------- */
   if (window.matchMedia("(hover:hover)").matches && !reduce) {
@@ -119,7 +256,8 @@ const VIDEOS = {
   var sticky = section ? section.querySelector(".bw-sticky") : null;
   var viewport = document.getElementById("bw-viewport");
   var track = document.getElementById("best-track");
-  if (!section || !sticky || !viewport || !track || reduce || small) return;
+  if (!section || !sticky || !viewport || !track || small) { if (reduce && !small) enableMobileSlideObserver(); return; }
+  if (reduce) { enableMobileSlideObserver(); return; }
 
   var header = document.querySelector("header");
   var cards = Array.prototype.slice.call(track.querySelectorAll(".best-card"));
@@ -170,6 +308,8 @@ const VIDEOS = {
       if (countEl) countEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(count).padStart(2, "0");
       if (live) live.textContent = "Project " + (idx + 1) + " of " + count;
     }
+    var sectionInView = (m.rect.bottom > m.stickyTop && m.rect.top < window.innerHeight);
+    if (window.__setActiveSlideSlug) window.__setActiveSlideSlug(sectionInView ? (cards[idx] ? cards[idx].getAttribute("data-slug") : null) : null);
     if (!snapScrolling && m.p > 0.02 && m.p < 0.98) {
       clearTimeout(snapTimer);
       snapTimer = setTimeout(function () {
