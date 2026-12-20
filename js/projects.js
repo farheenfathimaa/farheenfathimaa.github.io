@@ -1,8 +1,8 @@
-/* Projects page: video config + pinned carousel + lightbox.
+/* Projects page: demo links + pinned carousel.
    EDIT HERE: paste a YouTube video ID or full YouTube URL for each project.
-   Leave "" and "Watch demo" opens the lightbox with "Demo video coming soon." */
+   Leave "" to keep "Watch demo" visible but show a "Demo video coming soon." toast. */
 const VIDEOS = {
-  "procureflow": "",
+  "procureflow": "https://youtu.be/glknuqaXD_E",
   "voice-agent": "",
   "adk-orchestrator": "",
   "litellm-router": "",
@@ -30,75 +30,35 @@ const VIDEOS = {
     return m2 ? m2[1] : v;
   }
 
-  /* ---------- Video lightbox ---------- */
-  var modal = document.getElementById("video-modal");
-  var slot = document.getElementById("video-frame-slot");
-  var soon = document.getElementById("video-soon");
-  var titleEl = document.getElementById("video-modal-title");
-  var lastTrigger = null;
+  function youtubeUrl(id) { return "https://www.youtube.com/watch?v=" + encodeURIComponent(id); }
 
-  function getFocusable(container) {
-    return Array.prototype.slice.call(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
-      .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  /* ---------- Demo links (YouTube in new tab) + toast ---------- */
+  var toastTimers = new WeakMap();
+  function showToast(wrap) {
+    var toast = wrap ? wrap.querySelector(".demo-toast") : null;
+    if (!toast) return;
+    toast.textContent = "Demo video coming soon.";
+    toast.classList.add("show");
+    clearTimeout(toastTimers.get(wrap));
+    toastTimers.set(wrap, setTimeout(function () { toast.classList.remove("show"); }, 2500));
   }
 
-  function openVideo(slug, trigger) {
-    if (!modal || !slot) return;
-    lastTrigger = trigger || document.activeElement;
+  document.querySelectorAll("[data-demo-link]").forEach(function (a) {
+    var slug = a.getAttribute("data-demo-link");
     var id = parseYouTubeId(VIDEOS[slug]);
-    var card = document.querySelector('.best-card[data-slug="' + slug + '"]');
-    var name = card && card.querySelector(".featured-title") ? card.querySelector(".featured-title").textContent : "Project demo";
-    titleEl.textContent = name;
-    slot.innerHTML = "";
     if (id) {
-      var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
-      iframe.title = name + " demo video";
-      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.setAttribute("allowfullscreen", "");
-      slot.appendChild(iframe);
-    } else if (soon) {
-      soon.classList.add("show");
+      a.href = youtubeUrl(id);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.removeAttribute("aria-disabled");
+    } else {
+      a.href = "#";
+      a.setAttribute("aria-disabled", "true");
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        showToast(a.closest(".demo-link-wrap"));
+      });
     }
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    var closeBtn = modal.querySelector(".video-close");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeVideo() {
-    if (!modal || !modal.classList.contains("open")) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    slot.innerHTML = "";
-    if (soon) soon.classList.remove("show");
-    document.body.style.overflow = "";
-    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
-  }
-
-  document.addEventListener("click", function (e) {
-    var trigger = e.target.closest("[data-video-trigger]");
-    if (trigger) { e.preventDefault(); openVideo(trigger.getAttribute("data-video-trigger"), trigger); return; }
-    if (e.target.closest("[data-close-video]")) { e.preventDefault(); closeVideo(); }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (!modal || !modal.classList.contains("open")) return;
-    if (e.key === "Escape") { e.preventDefault(); closeVideo(); return; }
-    if (e.key === "Tab") {
-      var f = getFocusable(modal);
-      if (!f.length) { e.preventDefault(); return; }
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-    }
-  });
-
-  /* ---------- Play overlay ---------- */
-  document.querySelectorAll(".best-card[data-slug]").forEach(function (card) {
-    var play = card.querySelector(".play-btn");
-    if (play) play.style.display = parseYouTubeId(VIDEOS[card.getAttribute("data-slug")]) ? "" : "none";
   });
 
   /* ---------- Gold hover spotlight ---------- */

@@ -100,7 +100,10 @@
             <h3 class="featured-title serif">ProcureFlow</h3>
             <p class="featured-summary">A multi-agent procurement assistant. An orchestrator splits purchase requests across Supplier, Policy and Budget agents, grounds answers with hybrid RAG and citations, and pauses for human approval before acting.</p>
             <div class="featured-actions">
-              <button class="contact-btn watch-btn" type="button" data-video-trigger="procureflow">Watch demo</button>
+              <span class="demo-link-wrap">
+                <a class="contact-btn watch-btn demo-link" href="https://www.youtube.com/watch?v=glknuqaXD_E" target="_blank" rel="noopener noreferrer" data-demo-link="procureflow">Watch demo <span aria-hidden="true">↗</span></a>
+                <span class="demo-toast" role="status" aria-live="polite"></span>
+              </span>
               <a class="text-link" href="https://github.com/farheenfathimaa/procureflow-langgraph-agents" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -130,7 +133,10 @@
             <h3 class="featured-title serif">Voice Agent</h3>
             <p class="featured-summary">A support agent that answers real phone calls. Streaming speech-to-text, a RAG-grounded LLM and text-to-speech run over a live WebSocket, with barge-in support and a hand-off to a human when confidence is low.</p>
             <div class="featured-actions">
-              <button class="contact-btn watch-btn" type="button" data-video-trigger="voice-agent">Watch demo</button>
+              <span class="demo-link-wrap">
+                <a class="contact-btn watch-btn demo-link" href="#" data-demo-link="voice-agent" aria-disabled="true">Watch demo <span aria-hidden="true">↗</span></a>
+                <span class="demo-toast" role="status" aria-live="polite"></span>
+              </span>
               <a class="text-link" href="https://github.com/farheenfathimaa/voice-agent-twilio" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -160,7 +166,10 @@
             <h3 class="featured-title serif">ADK CX Support Orchestrator</h3>
             <p class="featured-summary">A multi-agent customer-support triage system. It skips the specialist agents when confidence is 0.6 or higher, which saves about 60% of LLM cost, then runs a draft-and-critic loop of up to 3 rounds before replying.</p>
             <div class="featured-actions">
-              <button class="contact-btn watch-btn" type="button" data-video-trigger="adk-orchestrator">Watch demo</button>
+              <span class="demo-link-wrap">
+                <a class="contact-btn watch-btn demo-link" href="#" data-demo-link="adk-orchestrator" aria-disabled="true">Watch demo <span aria-hidden="true">↗</span></a>
+                <span class="demo-toast" role="status" aria-live="polite"></span>
+              </span>
               <a class="text-link" href="https://github.com/farheenfathimaa/adk-cx-support-orchestrator" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -190,7 +199,10 @@
             <h3 class="featured-title serif">LiteLLM Guardrail Router</h3>
             <p class="featured-summary">A FastAPI gateway that sends LLM requests to AWS Bedrock and falls back to Groq or Gemini on outages or rate limits. Regex guardrails catch prompt injection and system-prompt leaks without an extra LLM call, and every request logs tokens and cost by provider.</p>
             <div class="featured-actions">
-              <button class="contact-btn watch-btn" type="button" data-video-trigger="litellm-router">Watch demo</button>
+              <span class="demo-link-wrap">
+                <a class="contact-btn watch-btn demo-link" href="#" data-demo-link="litellm-router" aria-disabled="true">Watch demo <span aria-hidden="true">↗</span></a>
+                <span class="demo-toast" role="status" aria-live="polite"></span>
+              </span>
               <a class="text-link" href="https://github.com/farheenfathimaa/litellm-guardrail-router" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -220,7 +232,10 @@
             <h3 class="featured-title serif">GCP MLOps Pipeline</h3>
             <p class="featured-summary">An end-to-end MLOps pipeline: BigQuery ingestion, Vertex AI training, a Kubeflow pipeline for registry and deployment, and Vertex AI monitoring for skew and drift. A GitHub Actions workflow builds and submits it on every push.</p>
             <div class="featured-actions">
-              <button class="contact-btn watch-btn" type="button" data-video-trigger="gcp-mlops">Watch demo</button>
+              <span class="demo-link-wrap">
+                <a class="contact-btn watch-btn demo-link" href="#" data-demo-link="gcp-mlops" aria-disabled="true">Watch demo <span aria-hidden="true">↗</span></a>
+                <span class="demo-toast" role="status" aria-live="polite"></span>
+              </span>
               <a class="text-link" href="https://github.com/farheenfathimaa/GCP_ML_Pipeline" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -250,7 +265,10 @@
             <h3 class="featured-title serif">LiDAR Powerline Clearance</h3>
             <p class="featured-summary">A Python tool that screens LiDAR point clouds for vegetation too close to overhead power lines. It computes true 3D clearances with a spatial index, ranks the riskiest spans, and writes GeoJSON, an interactive map and a report. A screening demo, not an engineering-grade model.</p>
             <div class="featured-actions">
-              <button class="contact-btn watch-btn" type="button" data-video-trigger="lidar">Watch demo</button>
+              <span class="demo-link-wrap">
+                <a class="contact-btn watch-btn demo-link" href="#" data-demo-link="lidar" aria-disabled="true">Watch demo <span aria-hidden="true">↗</span></a>
+                <span class="demo-toast" role="status" aria-live="polite"></span>
+              </span>
               <a class="text-link" href="https://github.com/farheenfathimaa/lidar-powerline-clearance" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -379,22 +397,6 @@
 
 <div class="more-repos">
   <a class="contact-btn" href="https://github.com/farheenfathimaa/project-portfolio" target="_blank" rel="noopener noreferrer">See all projects</a>
-</div>
-
-<div class="video-modal" id="video-modal" aria-hidden="true">
-  <div class="video-modal-backdrop" data-close-video></div>
-  <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-label="Project demo video">
-    <div class="video-modal-bar">
-      <p class="video-modal-title serif" id="video-modal-title">Project demo</p>
-      <button class="video-close" type="button" data-close-video aria-label="Close video">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="video-frame-wrap">
-      <div id="video-frame-slot"></div>
-      <p class="video-soon" id="video-soon">Demo video coming soon.</p>
-    </div>
-  </div>
 </div>
 
 <footer class="mono">
