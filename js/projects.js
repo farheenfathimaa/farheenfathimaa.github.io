@@ -1,4 +1,4 @@
-/* Projects page: demo links + image slideshow + pinned carousel.
+/* Projects page: demo links + image slideshow/gallery + pinned carousel.
    EDIT HERE: paste a YouTube video ID or full YouTube URL for each project.
    Leave "" to keep "Watch demo" visible but show a "Demo video coming soon." toast. */
 const VIDEOS = {
@@ -10,7 +10,7 @@ const VIDEOS = {
   "lidar": ""
 };
 
-// One or more slides per project. "src" is shown in the card; "full" is used by the gallery.
+// One or more slides per project. "src" is shown in the card; "full" opens in the gallery.
 const IMAGES = {
   "procureflow": [
     { src: "assets/procureflow-assets/procureflow.png", full: "assets/procureflow-assets/architecture-full.png", alt: "ProcureFlow architecture diagram", caption: "Architecture" },
@@ -84,9 +84,25 @@ const IMAGES = {
     }
   });
 
-  /* ---------- Image slideshow ---------- */
+  /* ---------- Image slideshow + gallery ---------- */
+  var galleryModal = document.getElementById("gallery-modal");
+  var galleryImage = document.getElementById("gallery-image");
+  var galleryCaption = document.getElementById("gallery-caption");
+  var galleryCounter = document.getElementById("gallery-counter");
+  var galleryDots = document.getElementById("gallery-dots");
+  var galleryTitle = document.getElementById("gallery-modal-title");
+  var galleryLive = document.getElementById("gallery-live");
+  var galleryPrev = document.getElementById("gallery-prev");
+  var galleryNext = document.getElementById("gallery-next");
+  var galleryState = { slug: null, index: 0, slides: [] };
+  var galleryLastTrigger = null;
   var galleryOpen = false;
-    function preload(src) { if (!src) return; var img = new Image(); img.src = src; }
+
+  function getFocusable(container) {
+    return Array.prototype.slice.call(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return !el.disabled && el.offsetParent !== null && !el.hidden; });
+  }
+  function preload(src) { if (!src) return; var img = new Image(); img.src = src; }
 
   var slideshows = [];
   document.querySelectorAll(".best-card[data-slug]").forEach(function (card) {
@@ -169,6 +185,16 @@ const IMAGES = {
     media.addEventListener("mouseleave", function () { api.hovering = false; api.start(); });
     media.addEventListener("focusin", function () { api.hovering = true; api.stop(); });
     media.addEventListener("focusout", function () { api.hovering = false; api.start(); });
+    media.addEventListener("click", function (e) {
+      if (e.target.closest(".slide-dot")) return;
+      e.preventDefault();
+      openGallery(slug, api.index, media);
+    });
+    media.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      openGallery(slug, api.index, media);
+    });
 
     // Default paused at first slide until activated.
     api.show(0);
@@ -197,6 +223,96 @@ const IMAGES = {
     }
   }
   if (small) enableMobileSlideObserver();
+
+  /* ---------- Gallery modal ---------- */
+  function renderGallery() {
+    var slides = galleryState.slides;
+    var s = slides[galleryState.index];
+    if (!s) return;
+    galleryImage.src = s.full || s.src;
+    galleryImage.alt = s.alt || "";
+    galleryCaption.textContent = s.caption || "";
+    galleryCounter.textContent = (galleryState.index + 1) + " / " + slides.length;
+    var many = slides.length > 1;
+    galleryPrev.hidden = !many;
+    galleryNext.hidden = !many;
+    galleryDots.innerHTML = "";
+    if (many) {
+      slides.forEach(function (_, di) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "gallery-dot" + (di === galleryState.index ? " is-active" : "");
+        dot.setAttribute("aria-label", "Go to image " + (di + 1));
+        dot.addEventListener("click", function () { galleryState.index = di; renderGallery(); });
+        galleryDots.appendChild(dot);
+      });
+    }
+    if (galleryLive) galleryLive.textContent = "Image " + (galleryState.index + 1) + " of " + slides.length + (s.caption ? ": " + s.caption : "");
+  }
+  function openGallery(slug, index, trigger) {
+    if (!galleryModal) return;
+    var slides = (IMAGES[slug] && IMAGES[slug].length) ? IMAGES[slug] : [];
+    if (!slides.length) return;
+    galleryState = { slug: slug, index: Math.max(0, Math.min(index || 0, slides.length - 1)), slides: slides };
+    galleryLastTrigger = trigger || document.activeElement;
+    var card = document.querySelector('.best-card[data-slug="' + slug + '"]');
+    var name = card && card.querySelector(".featured-title") ? card.querySelector(".featured-title").textContent : "Project";
+    galleryTitle.textContent = name;
+    galleryModal.querySelector(".gallery-dialog").setAttribute("aria-label", name + " images");
+    renderGallery();
+    galleryModal.classList.add("open");
+    galleryModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    window.__pauseSlideshows(true);
+    var closeBtn = galleryModal.querySelector("[data-close-gallery]");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeGallery() {
+    if (!galleryModal || !galleryModal.classList.contains("open")) return;
+    galleryModal.classList.remove("open");
+    galleryModal.setAttribute("aria-hidden", "true");
+    galleryImage.removeAttribute("src");
+    document.body.style.overflow = "";
+    window.__pauseSlideshows(false);
+    if (galleryLastTrigger && typeof galleryLastTrigger.focus === "function") galleryLastTrigger.focus();
+  }
+  function galleryStep(dir) {
+    var len = galleryState.slides.length;
+    if (len < 2) return;
+    galleryState.index = (galleryState.index + dir + len) % len;
+    renderGallery();
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close-gallery]")) { e.preventDefault(); closeGallery(); }
+  });
+  if (galleryPrev) galleryPrev.addEventListener("click", function () { galleryStep(-1); });
+  if (galleryNext) galleryNext.addEventListener("click", function () { galleryStep(1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!galleryModal || !galleryModal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closeGallery(); return; }
+    if (e.key === "ArrowLeft") { e.preventDefault(); galleryStep(-1); return; }
+    if (e.key === "ArrowRight") { e.preventDefault(); galleryStep(1); return; }
+    if (e.key === "Tab") {
+      var f = getFocusable(galleryModal);
+      if (!f.length) { e.preventDefault(); return; }
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  // Touch swipe in gallery
+  var gTouchX = 0, gTouchY = 0;
+  if (galleryModal) {
+    galleryModal.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { gTouchX = e.touches[0].clientX; gTouchY = e.touches[0].clientY; } }, { passive: true });
+    galleryModal.addEventListener("touchend", function (e) {
+      if (!galleryModal.classList.contains("open") || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - gTouchX;
+      var dy = e.changedTouches[0].clientY - gTouchY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { if (dx < 0) galleryStep(1); else galleryStep(-1); }
+    }, { passive: true });
+  }
 
   /* ---------- Gold hover spotlight ---------- */
   if (window.matchMedia("(hover:hover)").matches && !reduce) {

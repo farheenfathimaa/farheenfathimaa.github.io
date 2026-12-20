@@ -399,6 +399,37 @@
   <a class="contact-btn" href="https://github.com/farheenfathimaa/project-portfolio" target="_blank" rel="noopener noreferrer">See all projects</a>
 </div>
 
+<div class="video-modal gallery-modal" id="gallery-modal" aria-hidden="true">
+  <div class="video-modal-backdrop" data-close-gallery></div>
+  <div class="video-modal-dialog gallery-dialog" role="dialog" aria-modal="true" aria-label="Project images">
+    <div class="video-modal-bar">
+      <p class="video-modal-title serif" id="gallery-modal-title">Project images</p>
+      <button class="video-close" type="button" data-close-gallery aria-label="Close gallery">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="gallery-stage">
+      <button class="gallery-nav gallery-prev" type="button" id="gallery-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <figure class="gallery-figure">
+        <div class="gallery-image-wrap">
+          <img id="gallery-image" src="" alt="" class="gallery-image">
+        </div>
+        <figcaption class="gallery-caption-wrap">
+          <p class="gallery-counter mono" id="gallery-counter">1 / 1</p>
+          <p class="gallery-caption" id="gallery-caption"></p>
+          <div class="gallery-dots" id="gallery-dots"></div>
+        </figcaption>
+      </figure>
+      <button class="gallery-nav gallery-next" type="button" id="gallery-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p class="sr-live" id="gallery-live" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</div>
+
 <footer class="mono">
 <div class="footer-left">
 <a class="back-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>Back to top</a>
