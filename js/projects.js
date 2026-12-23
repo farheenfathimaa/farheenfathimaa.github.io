@@ -5,7 +5,7 @@ const VIDEOS = {
   "procureflow": "https://youtu.be/glknuqaXD_E",
   "voice-agent": "",
   "adk-orchestrator": "",
-  "litellm-router": "",
+  "litellm-router": "https://youtu.be/YA0hBvSyYEA",
   "gcp-mlops": "",
   "lidar": ""
 };
