@@ -23,7 +23,10 @@ const IMAGES = {
     { src: "assets/projects/adk-orchestrator.jpg", full: "assets/projects/adk-orchestrator.jpg", alt: "ADK CX Support Orchestrator project thumbnail", caption: "Overview" }
   ],
   "litellm-router": [
-    { src: "assets/projects/litellm-router.jpg", full: "assets/projects/litellm-router.jpg", alt: "LiteLLM Guardrail Router project thumbnail", caption: "Overview" }
+    { src: "assets/litellm-assets/litellm-router.png", full: "assets/litellm-assets/architecture-full.png", alt: "LiteLLM Guardrail Router architecture diagram", caption: "Architecture" },
+    { src: "assets/litellm-assets/fallback-flow.png", full: "assets/litellm-assets/fallback-flow.png", alt: "Request and fallback sequence diagram", caption: "Request flow and provider fallback" },
+    { src: "assets/litellm-assets/guardrail-block.png", full: "assets/litellm-assets/guardrail-block.png", alt: "Swagger response showing a blocked prompt injection, HTTP 400", caption: "Prompt injection blocked with HTTP 400 and a reason" },
+    { src: "assets/litellm-assets/guardrail-events.png", full: "assets/litellm-assets/guardrail-events.png", alt: "Swagger response showing the guardrail event log", caption: "Guardrail event log" }
   ],
   "gcp-mlops": [
     { src: "assets/projects/gcp-mlops.jpg", full: "assets/projects/gcp-mlops.jpg", alt: "GCP MLOps Pipeline project thumbnail", caption: "Overview" }
