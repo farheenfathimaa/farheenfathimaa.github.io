@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant C as Client
+    participant G as Guardrails
+    participant R as LiteLLM Router
+    participant B as Bedrock
+    participant Q as Groq
+    participant M as Gemini
+
+    C->>G: POST /chat
+    G->>G: input check (regex)
+    alt injection or prompt leak found
+        G-->>C: 400 blocked + reason (event logged)
+    else clean
+        G->>R: messages
+        R->>B: try primary
+        B--xR: unavailable / rate limit / no credentials
+        R->>Q: fall back
+        Note over R,M: if Groq also fails, Gemini answers
+        Q-->>R: response
+        R->>G: output check (length, API keys, secrets)
+        G-->>C: content + provider + tokens + cost
+    end

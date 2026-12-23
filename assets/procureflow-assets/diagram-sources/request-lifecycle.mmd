@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant C as Client
+    participant A as FastAPI
+    participant W as LangGraph
+    participant P as Policy/Supplier/Budget
+    participant H as Human reviewer
+    participant D as Postgres
+
+    C->>A: POST /api/v1/requests
+    A->>W: invoke(initial state)
+    W->>W: guardrail + orchestrate
+    W->>P: sequential specialist handoffs
+    P-->>W: structured results + citations
+    W->>D: checkpoint state, then interrupt
+    W-->>C: 201 awaiting_approval + interrupt payload
+    H->>A: POST /api/v1/approvals/{thread_id}/decision
+    A->>W: Command(resume=decision)
+    W->>D: load checkpoint, continue
+    W->>W: finalize recommendation
+    W-->>A: approved / rejected
+    A-->>H: final recommendation with citations

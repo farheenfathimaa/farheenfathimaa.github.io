@@ -1,0 +1,40 @@
+flowchart TB
+    U[Client / curl / React] -->|POST /api/v1/requests| API[FastAPI]
+    API --> RT[AppRuntime]
+    RT --> G
+
+    subgraph G[LangGraph orchestrator]
+        direction LR
+        GR[Guardrail] --> OR[Orchestrator]
+        OR --> R{Router}
+        R --> PA[PolicyAgent]
+        R --> SA[SupplierAgent]
+        R --> BA[BudgetAgent]
+        PA --> RISK[Risk gate]
+        SA --> RISK
+        BA --> RISK
+        RISK -->|needs approval| HITL[Approval interrupt]
+        RISK -->|safe| FIN[Finalize]
+        HITL -->|resume approve/reject| FIN
+    end
+
+    PA --> HR[Hybrid retriever]
+    SA --> HR
+    HR --> BM[BM25 index]
+    HR --> VEC[(PostgreSQL + pgvector)]
+    HR --> RR[Local cross-encoder reranker]
+
+    BA --> OA[Google OAuth manager]
+    OA --> GS[Google Sheets API]
+    BA --> DEMO[Local demo ledger]
+
+    G --> CP[(Postgres checkpointer)]
+    API --> MEM[(Redis cache / pending set)]
+    G -. optional traces .-> LS[LangSmith]
+
+    subgraph M[MCP server]
+        direction LR
+        M1[search_suppliers]
+        M2[get_supplier]
+    end
+    M -. reads .-> CORPUS[(Synthetic supplier corpus)]
