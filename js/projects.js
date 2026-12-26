@@ -7,7 +7,7 @@ const VIDEOS = {
   "adk-orchestrator": "",
   "litellm-router": "https://youtu.be/YA0hBvSyYEA",
   "gcp-mlops": "",
-  "lidar": ""
+  "lidar": "https://youtu.be/Vc7v4Qvs8Y8"
 };
 
 // One or more slides per project. "src" is shown in the card; "full" opens in the gallery.
