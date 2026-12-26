@@ -32,7 +32,11 @@ const IMAGES = {
     { src: "assets/projects/gcp-mlops.jpg", full: "assets/projects/gcp-mlops.jpg", alt: "GCP MLOps Pipeline project thumbnail", caption: "Overview" }
   ],
   "lidar": [
-    { src: "assets/projects/lidar.jpg", full: "assets/projects/lidar.jpg", alt: "LiDAR Powerline Clearance project thumbnail", caption: "Overview" }
+    { src: "assets/lidar-assets/lidar-architecture.png", full: "assets/lidar-assets/architecture-full.png", alt: "LiDAR Powerline Clearance pipeline diagram", caption: "Pipeline architecture" },
+    { src: "assets/lidar-assets/usgs-clearance-map.png", full: "assets/lidar-assets/usgs-clearance-map.png", alt: "Map of flagged vegetation points under power lines on a real USGS LiDAR tile", caption: "Real USGS tile: flagged points on the map (17,009 points, 54 spans)" },
+    { src: "assets/lidar-assets/usgs-worst-span.png", full: "assets/lidar-assets/usgs-worst-span.png", alt: "Worst span profile and plan view on real data", caption: "Real data: worst span profile and plan view" },
+    { src: "assets/lidar-assets/demo-clearance-map.png", full: "assets/lidar-assets/demo-clearance-map.png", alt: "Map of the offline synthetic demo with flagged points", caption: "Offline synthetic demo: flagged points" },
+    { src: "assets/lidar-assets/demo-worst-span.png", full: "assets/lidar-assets/demo-worst-span.png", alt: "Worst span profile in the synthetic demo", caption: "Offline synthetic demo: worst span (0.30 m)" }
   ]
 };
 
