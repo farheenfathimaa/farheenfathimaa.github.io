@@ -5,9 +5,9 @@ const VIDEOS = {
   "procureflow": "https://youtu.be/glknuqaXD_E",
   "voice-agent": "",
   "adk-orchestrator": "",
-  "litellm-router": "https://youtu.be/YA0hBvSyYEA",
+  "litellm-router": "https://youtu.be/YA0hBvSyYEA?si=cgjgRrT856qkQ2El",
   "gcp-mlops": "",
-  "lidar": "https://youtu.be/Vc7v4Qvs8Y8"
+  "lidar": "https://youtu.be/Vc7v4Qvs8Y8?si=rtTmPxyrpve5dpK8"
 };
 
 // One or more slides per project. "src" is shown in the card; "full" opens in the gallery.
@@ -75,9 +75,11 @@ const IMAGES = {
 
   document.querySelectorAll("[data-demo-link]").forEach(function (a) {
     var slug = a.getAttribute("data-demo-link");
-    var id = parseYouTubeId(VIDEOS[slug]);
+    var raw = VIDEOS[slug];
+    var id = parseYouTubeId(raw);
     if (id) {
-      a.href = youtubeUrl(id);
+      var v = String(raw || "").trim();
+      a.href = /^https?:\/\//i.test(v) ? v : youtubeUrl(id);
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.removeAttribute("aria-disabled");
