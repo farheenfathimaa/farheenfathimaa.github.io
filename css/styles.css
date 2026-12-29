@@ -434,10 +434,14 @@ body:has(.edu-card) footer{border-top:none}
 .cat-block.in-view.cat-left .cat-bead{animation:bead-left 1s ease forwards}
 .cat-block.in-view.cat-right .cat-bead{animation:bead-right 1s ease forwards}
 .cat-block.in-view .project-card{opacity:1;transform:none;filter:blur(0)}
-.more-projects .cat-block.dir-up:not(.in-view) .cat-title{clip-path:inset(0 0 0 100%);transform:translateX(60px)}
-.more-projects .cat-block.dir-up .cat-line::before{transform-origin:right}
-.more-projects .cat-block.dir-up:not(.in-view) .project-card{transform:translateX(140px) rotate(2.5deg)}
+.more-projects .cat-block.dir-up.cat-left:not(.in-view) .cat-title{clip-path:inset(0 0 0 100%);transform:translateX(60px)}
+.more-projects .cat-block.dir-up.cat-left .cat-line::before{transform-origin:right}
+.more-projects .cat-block.dir-up.cat-left:not(.in-view) .project-card{transform:translateX(140px) rotate(2.5deg)}
 .more-projects .cat-block.dir-up.in-view.cat-left .cat-bead{left:auto;right:0;transform:translate(50%,-50%);animation:bead-right 1s ease forwards}
+.more-projects .cat-block.dir-up.cat-right:not(.in-view) .cat-title{clip-path:inset(0 100% 0 0);transform:translateX(-60px)}
+.more-projects .cat-block.dir-up.cat-right .cat-line::before{transform-origin:left}
+.more-projects .cat-block.dir-up.cat-right:not(.in-view) .project-card{transform:translateX(-140px) rotate(-2.5deg)}
+.more-projects .cat-block.dir-up.in-view.cat-right .cat-bead{left:0;right:auto;transform:translate(-50%,-50%);animation:bead-left 1s ease forwards}
 @media (min-width:821px) and (prefers-reduced-motion:reduce){
   .more-repos-stage{height:auto}
   .more-repos{position:static;height:auto;min-height:calc(100svh - 66px)}

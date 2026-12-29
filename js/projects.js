@@ -367,16 +367,76 @@ const IMAGES = {
   /* ---------- More-projects block entrance ---------- */
   var blocks = Array.prototype.slice.call(document.querySelectorAll(".cat-block"));
   if (!reduce && blocks.length) {
-    blocks.forEach(function (block) {
+    var blockMeta = blocks.map(function (block) {
       var cards = Array.prototype.slice.call(block.querySelectorAll(".project-card"));
+      var maxCardDelay = 0;
       cards.forEach(function (card, i) {
-        card.style.setProperty("--card-delay", (i * 200) + "ms");
+        var delay = i * 200;
+        card.style.setProperty("--card-delay", delay + "ms");
+        if (delay > maxCardDelay) maxCardDelay = delay;
       });
+      return {
+        el: block,
+        isLeft: block.classList.contains("cat-left"),
+        intersecting: false,
+        ratio: 0,
+        suppressUp: false,
+        hideTimer: null,
+        hideDelay: Math.max(1000, maxCardDelay + 900) + 200
+      };
     });
     var lastBlockScrollY = window.pageYOffset || 0;
     var blockScrollUp = false;
-    var syncBlockDir = function (block) {
-      if (!block.classList.contains("in-view")) block.classList.toggle("dir-up", blockScrollUp);
+
+    var clearHideTimer = function (m) {
+      if (m.hideTimer) { clearTimeout(m.hideTimer); m.hideTimer = null; }
+    };
+    var scheduleVanish = function (m) {
+      if (m.hideTimer || !m.isLeft) return;
+      m.hideTimer = setTimeout(function () {
+        m.hideTimer = null;
+        if (blockScrollUp && m.el.classList.contains("in-view") && m.el.classList.contains("dir-up")) {
+          m.el.classList.remove("in-view");
+          m.suppressUp = true;
+        }
+      }, m.hideDelay);
+    };
+    var syncBlock = function (m) {
+      var block = m.el;
+      var inView = block.classList.contains("in-view");
+      if (blockScrollUp) {
+        if (!m.intersecting) {
+          clearHideTimer(m);
+          m.suppressUp = false;
+          block.classList.remove("in-view");
+          block.classList.add("dir-up");
+          return;
+        }
+        if (!m.isLeft) m.suppressUp = false;
+        if (inView) {
+          if (block.classList.contains("dir-up")) scheduleVanish(m);
+          return;
+        }
+        if (!m.suppressUp) {
+          if (!block.classList.contains("dir-up")) {
+            block.classList.add("dir-up");
+            if (m.ratio >= 0.25) void block.offsetWidth;
+          }
+          if (m.ratio >= 0.25) {
+            block.classList.add("in-view");
+            scheduleVanish(m);
+          }
+        }
+      } else {
+        clearHideTimer(m);
+        m.suppressUp = false;
+        block.classList.remove("dir-up");
+        if (!m.intersecting) {
+          block.classList.remove("in-view");
+        } else if (!inView && m.ratio >= 0.25) {
+          block.classList.add("in-view");
+        }
+      }
     };
     window.addEventListener("scroll", function () {
       var y = window.pageYOffset || 0;
@@ -384,16 +444,18 @@ const IMAGES = {
         blockScrollUp = y < lastBlockScrollY;
         lastBlockScrollY = y;
       }
-      blocks.forEach(syncBlockDir);
+      blockMeta.forEach(syncBlock);
     }, { passive: true });
     if ("IntersectionObserver" in window) {
       var blockObs = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-            entry.target.classList.add("in-view");
-          } else if (!entry.isIntersecting) {
-            entry.target.classList.remove("in-view");
-            entry.target.classList.toggle("dir-up", blockScrollUp);
+          for (var i = 0; i < blockMeta.length; i++) {
+            if (blockMeta[i].el === entry.target) {
+              blockMeta[i].intersecting = entry.isIntersecting;
+              blockMeta[i].ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+              syncBlock(blockMeta[i]);
+              break;
+            }
           }
         });
       }, { threshold: [0, 0.25] });
