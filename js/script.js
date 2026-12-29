@@ -49,27 +49,22 @@
     const items = Array.from(timeline.querySelectorAll('.t-item'));
     const fill = timeline.querySelector('.timeline-fill');
     const dots = items.map((item) => ({ item, dot: item.querySelector('.t-dot'), lit: false }));
+    dots.forEach((d) => { if (d.dot) d.dot.addEventListener('animationend', () => d.dot.classList.remove('pulse')); });
 
-    // Reveal entries when they enter the viewport (once)
+    // Reveal entries when they enter; hide again only when they leave below the viewport
     const revealItem = (item) => item.classList.add('is-visible');
+    const resetItem = (item) => item.classList.remove('is-visible');
     if ('IntersectionObserver' in window) {
       const revealObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
             revealItem(entry.target);
-            revealObs.unobserve(entry.target);
+          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+            resetItem(entry.target);
           }
         });
-      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-      items.forEach((item) => {
-        const r = item.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (r.top < vh * 0.92 && r.bottom > 0) {
-          revealItem(item);
-        } else {
-          revealObs.observe(item);
-        }
-      });
+      }, { threshold: [0, 0.15] });
+      items.forEach((item) => revealObs.observe(item));
     } else {
       items.forEach(revealItem);
     }
@@ -88,17 +83,21 @@
       const ratio = Math.min(1, Math.max(0, progressed / total));
       fill.style.transform = 'scaleY(' + ratio + ')';
 
-      // Light dots when the fill reaches them
+      // Light dots while the fill reaches them; remove is-lit/pulse when the fill retreats above them
       const lineTop = rect.top + 8; // matches CSS top:8px
-      const fillPx = ratio * total;
+      const fillPx = ratio * Math.max(0, total - 16); // fill runs from top:8px to bottom:8px
       dots.forEach((d) => {
-        if (d.lit || !d.dot) return;
+        if (!d.dot) return;
         const dotRect = d.dot.getBoundingClientRect();
         const dotOffset = (dotRect.top + dotRect.height / 2) - lineTop;
         if (fillPx >= dotOffset) {
-          d.lit = true;
-          d.dot.classList.add('is-lit', 'pulse');
-          d.dot.addEventListener('animationend', () => d.dot.classList.remove('pulse'), { once: true });
+          if (!d.lit) {
+            d.lit = true;
+            d.dot.classList.add('is-lit', 'pulse');
+          }
+        } else if (d.lit) {
+          d.lit = false;
+          d.dot.classList.remove('is-lit', 'pulse');
         }
       });
     };
@@ -135,22 +134,20 @@
       const showEdu = () => {
         eduCard.classList.add('is-visible');
       };
+      const hideEdu = () => {
+        eduCard.classList.remove('is-visible');
+      };
       if ('IntersectionObserver' in window) {
         const eduObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
               showEdu();
-              eduObs.unobserve(entry.target);
+            } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+              hideEdu();
             }
           });
-        }, { threshold: 0.3 });
-        const r = eduCard.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (r.top < vh * 0.9 && r.bottom > 0) {
-          showEdu();
-        } else {
-          eduObs.observe(eduCard);
-        }
+        }, { threshold: [0, 0.3] });
+        eduObs.observe(eduCard);
       } else {
         showEdu();
       }
@@ -186,64 +183,82 @@
     });
 
     const showReveal = (el) => el.classList.add('is-visible');
+    const hideReveal = (el) => el.classList.remove('is-visible');
+    const genericReveals = revealItems.filter((el) => !el.classList.contains('more-repos'));
+    const moreReveals = revealItems.filter((el) => el.classList.contains('more-repos'));
     if ('IntersectionObserver' in window) {
       const revObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
             showReveal(entry.target);
-            revObs.unobserve(entry.target);
+          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+            hideReveal(entry.target);
           }
         });
-      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-      revealItems.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (r.top < vh * 0.95 && r.bottom > 0) {
-          showReveal(el);
-        } else {
-          revObs.observe(el);
-        }
-      });
+      }, { threshold: [0, 0.15] });
+      genericReveals.forEach((el) => revObs.observe(el));
+
+      // "Still curious?" zoom triggers only once about 55% of the section is in view
+      const moreObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            showReveal(entry.target);
+          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+            hideReveal(entry.target);
+          }
+        });
+      }, { threshold: [0, 0.55] });
+      moreReveals.forEach((el) => moreObs.observe(el));
     } else {
       revealItems.forEach(showReveal);
     }
 
-    // Count up numbers once when visible
+    // Count up numbers on entry; cancel frames and reset to 0 (+ suffix) when reset below viewport
+    const countFrames = new WeakMap();
+    const resetCount = (el) => {
+      const state = countFrames.get(el);
+      if (state && state.raf !== null) cancelAnimationFrame(state.raf);
+      countFrames.set(el, { raf: null, running: false });
+      el.textContent = '0' + (el.dataset.suffix || '');
+    };
     const animateCount = (el) => {
-      if (el.dataset.done) return;
-      el.dataset.done = '1';
+      const prev = countFrames.get(el);
+      if (prev && prev.running) return;
       const target = Number(el.dataset.target || '0');
       const suffix = el.dataset.suffix || '';
       const duration = 1300;
       const start = performance.now();
       const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const state = { raf: null, running: true };
+      countFrames.set(el, state);
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
         const val = Math.round(easeOut(t) * target);
         el.textContent = String(val) + suffix;
-        if (t < 1) requestAnimationFrame(tick);
-        else el.textContent = String(target) + suffix;
+        if (t < 1) {
+          state.raf = requestAnimationFrame(tick);
+        } else {
+          state.raf = null;
+          state.running = false;
+          el.textContent = String(target) + suffix;
+        }
       };
-      requestAnimationFrame(tick);
+      state.raf = requestAnimationFrame(tick);
     };
 
     if ('IntersectionObserver' in window) {
       const countObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
             animateCount(entry.target);
-            countObs.unobserve(entry.target);
+          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+            resetCount(entry.target);
           }
         });
-      }, { threshold: 0.3 });
+      }, { threshold: [0, 0.3] });
       counters.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (r.top < vh * 0.95 && r.bottom > 0) {
-          animateCount(el);
-        } else {
-          countObs.observe(el);
-        }
+        resetCount(el);
+        countObs.observe(el);
       });
     } else {
       counters.forEach(animateCount);

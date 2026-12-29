@@ -338,8 +338,8 @@ const IMAGES = {
     });
   }
 
-  /* ---------- Best work card inner entrance (desktop only) ---------- */
-  if (!reduce && !small) {
+  /* ---------- Best work card inner entrance ---------- */
+  if (!reduce) {
     var sectionForAnim = document.getElementById("best-work");
     if (sectionForAnim) {
       var inners = Array.prototype.slice.call(sectionForAnim.querySelectorAll(".best-card-inner"));
@@ -349,12 +349,16 @@ const IMAGES = {
           el.classList.add("in-view");
         });
       };
+      var hideInners = function () {
+        inners.forEach(function (el) { el.classList.remove("in-view"); });
+      };
       if ("IntersectionObserver" in window) {
         var innerObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) { revealInners(); innerObs.disconnect(); }
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.12) revealInners();
+            else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) hideInners();
           });
-        }, { threshold: 0.12 });
+        }, { threshold: [0, 0.12] });
         innerObs.observe(sectionForAnim);
       } else { revealInners(); }
     }
@@ -368,16 +372,18 @@ const IMAGES = {
       cards.forEach(function (card, i) {
         card.style.setProperty("--card-delay", (i * 200) + "ms");
       });
-      var reveal = function () { block.classList.add("in-view"); };
-      if ("IntersectionObserver" in window) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { reveal(); obs.unobserve(entry.target); }
-          });
-        }, { threshold: 0.25 });
-        obs.observe(block);
-      } else { reveal(); }
     });
+    if ("IntersectionObserver" in window) {
+      var blockObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) entry.target.classList.add("in-view");
+          else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) entry.target.classList.remove("in-view");
+        });
+      }, { threshold: [0, 0.25] });
+      blocks.forEach(function (block) { blockObs.observe(block); });
+    } else {
+      blocks.forEach(function (block) { block.classList.add("in-view"); });
+    }
   }
 
   /* ---------- Best work pinned horizontal carousel (desktop only) ---------- */
