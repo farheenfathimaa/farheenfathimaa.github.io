@@ -6,7 +6,7 @@ const VIDEOS = {
   "voice-agent": "",
   "adk-orchestrator": "",
   "litellm-router": "https://youtu.be/YA0hBvSyYEA?si=cgjgRrT856qkQ2El",
-  "gcp-mlops": "",
+  "gcp-mlops": "https://youtu.be/NbT7ObxC7BQ",
   "lidar": "https://youtu.be/Vc7v4Qvs8Y8?si=rtTmPxyrpve5dpK8"
 };
 
@@ -29,7 +29,11 @@ const IMAGES = {
     { src: "assets/litellm-assets/guardrail-events.png", full: "assets/litellm-assets/guardrail-events.png", alt: "Swagger response showing the guardrail event log", caption: "Guardrail event log" }
   ],
   "gcp-mlops": [
-    { src: "assets/projects/gcp-mlops.jpg", full: "assets/projects/gcp-mlops.jpg", alt: "GCP MLOps Pipeline project thumbnail", caption: "Overview" }
+    { src: "assets/gcp-assets/gcp-mlops-architecture.png", full: "assets/gcp-assets/architecture-full.png", alt: "GCP MLOps pipeline architecture diagram", caption: "Pipeline architecture: CI, Kubeflow pipeline on Vertex AI, monitoring" },
+    { src: "assets/gcp-assets/offline-checks.png", full: "assets/gcp-assets/offline-checks.png", alt: "Terminal showing lint, tests, local training and offline pipeline compile passing", caption: "Offline verification: lint, tests, local training, pipeline compile" },
+    { src: "assets/gcp-assets/compiled-pipeline.png", full: "assets/gcp-assets/compiled-pipeline.png", alt: "Compiled pipeline showing the deploy_model switch", caption: "Compiled pipeline: the deploy_model switch gates endpoint-create and model-deploy" },
+    { src: "assets/gcp-assets/docker-run.png", full: "assets/gcp-assets/docker-run.png", alt: "Training container run with the same accuracy", caption: "Training container: same accuracy (0.9649)" },
+    { src: "assets/gcp-assets/actions-run.png", full: "assets/gcp-assets/actions-run.png", alt: "GitHub Actions run list for the repository", caption: "GitHub Actions: the latest run passes" }
   ],
   "lidar": [
     { src: "assets/lidar-assets/lidar-architecture.png", full: "assets/lidar-assets/architecture-full.png", alt: "LiDAR Powerline Clearance pipeline diagram", caption: "Pipeline architecture" },
