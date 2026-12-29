@@ -198,17 +198,43 @@
       }, { threshold: [0, 0.15] });
       genericReveals.forEach((el) => revObs.observe(el));
 
-      // "Still curious?" zoom triggers only once about 55% of the section is in view
-      const moreObs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-            showReveal(entry.target);
-          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
-            hideReveal(entry.target);
+      // "Still curious?" zoom plays once pinned in the center of the screen (desktop), then resets when scrolled away so it replays
+      moreReveals.forEach((el) => {
+        let moreTicking = false;
+        const updateMore = () => {
+          moreTicking = false;
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          const cs = window.getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          if (cs.position === 'sticky' && window.innerWidth > 820) {
+            const topOffset = parseFloat(cs.top) || 0;
+            const pinned = Math.abs(r.top - topOffset) <= 8 && r.bottom > vh * 0.6;
+            const farAbove = r.top < topOffset - Math.max(60, vh * 0.08);
+            const farBelow = r.top > topOffset + vh * 0.35;
+            if (!el.classList.contains('is-visible') && pinned) {
+              showReveal(el);
+            } else if (el.classList.contains('is-visible') && (farAbove || farBelow)) {
+              hideReveal(el);
+            }
+          } else {
+            const ratio = r.height > 0 ? Math.max(0, Math.min(vh, r.bottom) - Math.max(0, r.top)) / r.height : 0;
+            if (ratio >= 0.55) {
+              showReveal(el);
+            } else if (r.top > vh) {
+              hideReveal(el);
+            }
           }
-        });
-      }, { threshold: [0, 0.55] });
-      moreReveals.forEach((el) => moreObs.observe(el));
+        };
+        const onMoreScroll = () => {
+          if (!moreTicking) {
+            moreTicking = true;
+            window.requestAnimationFrame(updateMore);
+          }
+        };
+        window.addEventListener('scroll', onMoreScroll, { passive: true });
+        window.addEventListener('resize', onMoreScroll);
+        updateMore();
+      });
     } else {
       revealItems.forEach(showReveal);
     }

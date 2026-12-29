@@ -373,11 +373,28 @@ const IMAGES = {
         card.style.setProperty("--card-delay", (i * 200) + "ms");
       });
     });
+    var lastBlockScrollY = window.pageYOffset || 0;
+    var blockScrollUp = false;
+    var syncBlockDir = function (block) {
+      if (!block.classList.contains("in-view")) block.classList.toggle("dir-up", blockScrollUp);
+    };
+    window.addEventListener("scroll", function () {
+      var y = window.pageYOffset || 0;
+      if (Math.abs(y - lastBlockScrollY) > 0.5) {
+        blockScrollUp = y < lastBlockScrollY;
+        lastBlockScrollY = y;
+      }
+      blocks.forEach(syncBlockDir);
+    }, { passive: true });
     if ("IntersectionObserver" in window) {
       var blockObs = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) entry.target.classList.add("in-view");
-          else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) entry.target.classList.remove("in-view");
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+            entry.target.classList.add("in-view");
+          } else if (!entry.isIntersecting) {
+            entry.target.classList.remove("in-view");
+            entry.target.classList.toggle("dir-up", blockScrollUp);
+          }
         });
       }, { threshold: [0, 0.25] });
       blocks.forEach(function (block) { blockObs.observe(block); });
