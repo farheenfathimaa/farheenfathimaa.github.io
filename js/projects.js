@@ -6,7 +6,7 @@ const VIDEOS = {
   "voice-agent": "",
   "adk-orchestrator": "",
   "litellm-router": "https://youtu.be/YA0hBvSyYEA?si=cgjgRrT856qkQ2El",
-  "gcp-mlops": "https://youtu.be/NbT7ObxC7BQ",
+  "gcp-mlops": "https://youtu.be/NbT7ObxC7BQ?si=WYqQO2gSAjQlJNTb",
   "lidar": "https://youtu.be/Vc7v4Qvs8Y8?si=rtTmPxyrpve5dpK8"
 };
 
